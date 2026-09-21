@@ -3,6 +3,10 @@
 Aplicación en C++ que lee un log de eventos de seguridad, lo ordena cronológicamente
 con distintos algoritmos y permite comparar su desempeño.
 
+## Video de la evidencia
+
+[Ver video en Google Drive](https://drive.google.com/drive/folders/1nf2z2-ahMZevPdOujJMwXvfTyS-KqDPy?usp=drive_link)
+
 ## Estructura de carpetas
 
 | Carpeta | Para qué sirve |

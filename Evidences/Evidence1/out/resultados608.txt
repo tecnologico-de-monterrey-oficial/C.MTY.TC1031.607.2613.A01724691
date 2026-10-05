@@ -2,10 +2,10 @@
 Algoritmo:        swapSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.882804 segundos
+Tiempo:           871.756500 ms
 Mejor caso:       O(n^2)
 Peor caso:        O(n^2)
-Prediccion:       Lento - O(n2) con datos al azar, hace muchos intercambios
+Prediccion:       Lento - O(n2) con datos al azar y ademas hace muchos intercambios
 Resultado real:   Lento
 Comparacion:      SI coincidio con la prediccion
 -------------------------------------------
@@ -13,7 +13,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        selectionSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.050586 segundos
+Tiempo:           49.424700 ms
 Mejor caso:       O(n^2)
 Peor caso:        O(n^2)
 Prediccion:       Lento - O(n2) siempre, sin importar el orden del archivo
@@ -24,10 +24,10 @@ Comparacion:      NO coincidio con la prediccion
 Algoritmo:        bubbleSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.924312 segundos
+Tiempo:           901.186900 ms
 Mejor caso:       O(n^2)
 Peor caso:        O(n^2)
-Prediccion:       Lento - O(n2) y ademas intercambia elementos vecinos todo el tiempo
+Prediccion:       Lento - O(n2) y cada comparacion puede terminar en un intercambio
 Resultado real:   Lento
 Comparacion:      SI coincidio con la prediccion
 -------------------------------------------
@@ -35,7 +35,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        insertionSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.212495 segundos
+Tiempo:           205.826600 ms
 Mejor caso:       O(n)
 Peor caso:        O(n^2)
 Prediccion:       Lento - cae en su peor caso O(n2) porque los datos estan al azar
@@ -46,7 +46,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        mergeSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.012446 segundos
+Tiempo:           10.870300 ms
 Mejor caso:       O(n log n)
 Peor caso:        O(n log n)
 Prediccion:       Rapido - O(n log n) garantizado en cualquier caso
@@ -57,7 +57,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        quickSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.004532 segundos
+Tiempo:           4.267000 ms
 Mejor caso:       O(n log n)
 Peor caso:        O(n^2)
 Prediccion:       Rapido - O(n log n) en promedio con datos al azar
@@ -68,7 +68,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        shellSort
 Archivo:          data/log607-1.txt (desordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.007363 segundos
+Tiempo:           6.611200 ms
 Mejor caso:       O(n log n)
 Peor caso:        O(n^2)
 Prediccion:       Rapido - usa saltos grandes, mejora mucho al insertion sort
@@ -79,10 +79,10 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        swapSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.013083 segundos
+Tiempo:           13.784300 ms
 Mejor caso:       O(n^2)
 Peor caso:        O(n^2)
-Prediccion:       Lento - compara todos los pares aunque ya este ordenado
+Prediccion:       Lento - compara todos los pares aunque el archivo ya este casi ordenado
 Resultado real:   Rapido
 Comparacion:      NO coincidio con la prediccion
 -------------------------------------------
@@ -90,7 +90,7 @@ Comparacion:      NO coincidio con la prediccion
 Algoritmo:        selectionSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.049505 segundos
+Tiempo:           49.068100 ms
 Mejor caso:       O(n^2)
 Peor caso:        O(n^2)
 Prediccion:       Lento - selection sort no se beneficia de datos casi ordenados
@@ -101,7 +101,7 @@ Comparacion:      NO coincidio con la prediccion
 Algoritmo:        bubbleSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.013363 segundos
+Tiempo:           12.340400 ms
 Mejor caso:       O(n^2)
 Peor caso:        O(n^2)
 Prediccion:       Lento - bubble sort sin bandera recorre todo aunque ya este ordenado
@@ -112,7 +112,7 @@ Comparacion:      NO coincidio con la prediccion
 Algoritmo:        insertionSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.000908 segundos
+Tiempo:           1.047900 ms
 Mejor caso:       O(n)
 Peor caso:        O(n^2)
 Prediccion:       Rapido - mejor caso O(n) porque el archivo ya viene casi ordenado
@@ -123,7 +123,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        mergeSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.012402 segundos
+Tiempo:           10.976900 ms
 Mejor caso:       O(n log n)
 Peor caso:        O(n log n)
 Prediccion:       Rapido - O(n log n) garantizado en cualquier caso
@@ -134,10 +134,10 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        quickSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.002574 segundos
+Tiempo:           2.490500 ms
 Mejor caso:       O(n log n)
 Peor caso:        O(n^2)
-Prediccion:       Rapido - el pivote de en medio evita el peor caso
+Prediccion:       Rapido - el pivote de en medio evita el peor caso con datos ordenados
 Resultado real:   Rapido
 Comparacion:      SI coincidio con la prediccion
 -------------------------------------------
@@ -145,7 +145,7 @@ Comparacion:      SI coincidio con la prediccion
 Algoritmo:        shellSort
 Archivo:          data/log607-2.txt (casi ordenado)
 Tamano de datos:  6818 registros
-Tiempo:           0.005743 segundos
+Tiempo:           4.354800 ms
 Mejor caso:       O(n log n)
 Peor caso:        O(n^2)
 Prediccion:       Rapido - los saltos terminan rapido si ya hay orden previo

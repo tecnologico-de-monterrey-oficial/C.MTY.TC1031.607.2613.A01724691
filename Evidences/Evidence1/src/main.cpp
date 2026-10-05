@@ -50,8 +50,8 @@ void corridaOrdenamiento(vector<Registro> &datos, bool &ordenado) {
 
     cout << endl << "Prediccion: " << nombreAlgoritmo(opcionAlgoritmo)
          << " sobre el archivo " << tipoArchivo << " va a ser..." << endl;
-    cout << "  1) Rapido (menos de 0.1 segundos)" << endl;
-    cout << "  2) Lento  (0.1 segundos o mas)" << endl;
+    cout << "  1) Rapido (menos de 100 milisegundos)" << endl;
+    cout << "  2) Lento  (100 milisegundos o mas)" << endl;
     cout << "Opcion: ";
 
     int prediccion;
@@ -73,12 +73,12 @@ void corridaOrdenamiento(vector<Registro> &datos, bool &ordenado) {
     auto inicio = chrono::high_resolution_clock::now();
     ordenar(datos, opcionAlgoritmo);
     auto fin = chrono::high_resolution_clock::now();
-    double tiempo = chrono::duration<double>(fin - inicio).count();
+    double tiempo = chrono::duration<double>(fin - inicio).count() * 1000;
 
     ordenado = true;
 
     string resultadoReal;
-    if (tiempo < 0.1) {
+    if (tiempo < 100) {
         resultadoReal = "Rapido";
     } else {
         resultadoReal = "Lento";
@@ -103,7 +103,7 @@ void corridaOrdenamiento(vector<Registro> &datos, bool &ordenado) {
     reporte += "Algoritmo:        " + nombreAlgoritmo(opcionAlgoritmo) + "\n";
     reporte += "Archivo:          " + nombreArchivo + " (" + tipoArchivo + ")\n";
     reporte += "Tamano de datos:  " + to_string(datos.size()) + " registros\n";
-    reporte += "Tiempo:           " + to_string(tiempo) + " segundos\n";
+    reporte += "Tiempo:           " + to_string(tiempo) + " ms\n";
     reporte += "Mejor caso:       " + mejorCaso(opcionAlgoritmo) + "\n";
     reporte += "Peor caso:        " + peorCaso(opcionAlgoritmo) + "\n";
     reporte += "Prediccion:       " + textoPrediccion + " - " + razonPrediccion + "\n";

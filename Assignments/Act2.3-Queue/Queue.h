@@ -1,23 +1,25 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 
-#include <iostream>
+#include <stdexcept>
 using namespace std;
 
+template <class T>
 struct Node {
-    int valor;
-    Node *siguiente;
+    T valor;
+    Node<T> *siguiente;
 
-    Node(int v) {
+    Node(T v) {
         valor = v;
         siguiente = NULL;
     }
 };
 
+template <class T>
 class Queue {
 private:
-    Node *frente;
-    Node *final;
+    Node<T> *frente;
+    Node<T> *final;
     int size;
 
 public:
@@ -28,15 +30,11 @@ public:
     }
 
     ~Queue() {
-        Node *actual = frente;
-        while (actual != NULL) {
-            Node *temp = actual;
-            actual = actual->siguiente;
+        while (frente != NULL) {
+            Node<T> *temp = frente;
+            frente = frente->siguiente;
             delete temp;
         }
-        frente = NULL;
-        final = NULL;
-        size = 0;
     }
 
     int getSize() {
@@ -47,28 +45,27 @@ public:
         return frente == NULL;
     }
 
-    void enqueue(int valor) {
-        Node *nuevo = new Node(valor);
+    // Agrega un elemento al final del Queue
+    void push(T valor) {
+        Node<T> *nuevo = new Node<T>(valor);
 
         if (final == NULL) {
             frente = nuevo;
-            final = nuevo;
         } else {
             final->siguiente = nuevo;
-            final = nuevo;
         }
-
+        final = nuevo;
         size++;
     }
 
-    int dequeue() {
+    // Borra el primer elemento agregado y regresa su valor
+    T pop() {
         if (frente == NULL) {
-            cout << "COLA VACIA" << endl;
-            return -1;
+            throw runtime_error("No se pudo borrar: el Queue esta vacio");
         }
 
-        Node *temp = frente;
-        int valor = temp->valor;
+        Node<T> *temp = frente;
+        T valor = temp->valor;
 
         frente = frente->siguiente;
         if (frente == NULL) {
@@ -80,23 +77,12 @@ public:
         return valor;
     }
 
-    int front() {
+    // Regresa el valor del primer elemento agregado
+    T front() {
         if (frente == NULL) {
-            cout << "COLA VACIA" << endl;
-            return -1;
+            throw runtime_error("No hay datos en el Queue");
         }
         return frente->valor;
-    }
-
-    void print() {
-        Node *actual = frente;
-
-        cout << "frente -> [ ";
-        while (actual != NULL) {
-            cout << actual->valor << " ";
-            actual = actual->siguiente;
-        }
-        cout << "] <- final  (size = " << size << ")" << endl;
     }
 };
 

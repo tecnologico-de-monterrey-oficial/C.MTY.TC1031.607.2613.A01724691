@@ -17,7 +17,7 @@ private:
     int size;
 
 public:
-    DoublyLinkedList() : head(nullptr), tail(nullptr), size(0) {}
+    DoublyLinkedList() : head(nullptr), tail(nullptr), size(0), comparaciones(0), profundidadMax(0) {}
     ~DoublyLinkedList() { clear(); }
 
     DoublyLinkedList(const DoublyLinkedList&) = delete;
@@ -37,6 +37,17 @@ public:
     void clear();
     void printForward();
     void printBackward();
+
+    bool estaOrdenada();
+    void mergeSort();
+
+    // estadisticas del ultimo mergeSort
+    long long comparaciones;
+    int profundidadMax;
+
+private:
+    NodeD<T>* ordenar(NodeD<T>* inicio, int n, int nivel);
+    NodeD<T>* mezclar(NodeD<T>* a, NodeD<T>* b);
 };
 
 template <typename T>
@@ -157,6 +168,102 @@ void DoublyLinkedList<T>::printBackward() {
         }
     }
     cout << "]" << endl;
+}
+
+// true si cada elemento es mayor o igual que el anterior
+template <typename T>
+bool DoublyLinkedList<T>::estaOrdenada() {
+    NodeD<T>* aux = head;
+    while (aux != nullptr && aux->next != nullptr) {
+        if (aux->next->data < aux->data) {
+            return false;
+        }
+        aux = aux->next;
+    }
+    return true;
+}
+
+// Merge Sort sobre los mismos nodos de la lista (no se copia a un arreglo).
+template <typename T>
+void DoublyLinkedList<T>::mergeSort() {
+    comparaciones = 0;
+    profundidadMax = 0;
+    if (head == nullptr) {
+        return;
+    }
+    // mientras se ordena solo usamos los next
+    head = ordenar(head, size, 1);
+
+    // al final arreglamos los prev y el tail
+    NodeD<T>* anterior = nullptr;
+    NodeD<T>* aux = head;
+    while (aux != nullptr) {
+        aux->prev = anterior;
+        anterior = aux;
+        aux = aux->next;
+    }
+    tail = anterior;
+}
+
+// Ordena los n nodos que empiezan en 'inicio' y regresa el nuevo inicio
+template <typename T>
+NodeD<T>* DoublyLinkedList<T>::ordenar(NodeD<T>* inicio, int n, int nivel) {
+    if (nivel > profundidadMax) {
+        profundidadMax = nivel;
+    }
+    // caso base: 0 o 1 nodo ya esta ordenado
+    if (n <= 1) {
+        return inicio;
+    }
+
+    // buscamos el ultimo nodo de la mitad izquierda y cortamos ahi
+    int mitad = n / 2;
+    NodeD<T>* finIzq = inicio;
+    for (int i = 1; i < mitad; i++) {
+        finIzq = finIzq->next;
+    }
+    NodeD<T>* inicioDer = finIzq->next;
+    finIzq->next = nullptr;
+
+    // ordenamos cada mitad y las mezclamos
+    NodeD<T>* izq = ordenar(inicio, mitad, nivel + 1);
+    NodeD<T>* der = ordenar(inicioDer, n - mitad, nivel + 1);
+    return mezclar(izq, der);
+}
+
+// Junta dos listas ordenadas en una sola lista ordenada
+template <typename T>
+NodeD<T>* DoublyLinkedList<T>::mezclar(NodeD<T>* a, NodeD<T>* b) {
+    NodeD<T>* inicio = nullptr;
+    NodeD<T>* fin = nullptr;
+
+    while (a != nullptr && b != nullptr) {
+        comparaciones++;
+        NodeD<T>* menor;
+        // si son iguales tomamos el de 'a' para respetar el orden de llegada
+        if (b->data < a->data) {
+            menor = b;
+            b = b->next;
+        } else {
+            menor = a;
+            a = a->next;
+        }
+        // pegamos 'menor' al final del resultado
+        if (inicio == nullptr) {
+            inicio = menor;
+        } else {
+            fin->next = menor;
+        }
+        fin = menor;
+    }
+
+    // lo que sobre de a o de b ya esta ordenado, se pega completo
+    if (a != nullptr) {
+        fin->next = a;
+    } else {
+        fin->next = b;
+    }
+    return inicio;
 }
 
 #endif

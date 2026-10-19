@@ -1,0 +1,129 @@
+
+==================================================
+LISTA LIGADA SIMPLE (head y tail)
+==================================================
+
+--- Caso 1: lista vacia ---
+Lista: []
+Tamano: 0  Vacia: si
+pop_front() -> ERROR controlado: la lista esta vacia
+
+--- Caso 2: un solo elemento ---
+push_back(10) -> [10]
+Tamano: 1
+pop_front() -> 10
+Lista: []
+Vacia: si
+push_back(20) despues de vaciarla (tail se reinicio bien) -> [20]
+
+--- Caso 3: operaciones en los extremos ---
+push_front(5)  -> [5 -> 20]
+push_front(1)  -> [1 -> 5 -> 20]
+push_back(30)  -> [1 -> 5 -> 20 -> 30]
+push_back(40)  -> [1 -> 5 -> 20 -> 30 -> 40]
+Tamano: 5
+pop_front() -> 1
+pop_front() -> 5
+Lista: [20 -> 30 -> 40]
+Tamano: 3
+
+==================================================
+PILA (sobre LinkedList)
+==================================================
+
+--- Caso 1: pila vacia ---
+Vacia: si  Tamano: 0
+pop()  -> ERROR controlado: pop sobre una pila vacia
+peek() -> ERROR controlado: peek sobre una pila vacia
+
+--- Caso 2: un solo elemento ---
+push(7) -> peek(): 7  Tamano: 1
+pop() -> 7
+Vacia: si
+pop() otra vez -> ERROR controlado: pop sobre una pila vacia
+
+--- Caso 3: varios elementos (LIFO) ---
+push(1), push(2), push(3) -> tope a la izquierda: [3 -> 2 -> 1]
+peek(): 3  Tamano: 3
+pop() -> 3
+pop() -> 2
+pop() -> 1
+Vacia: si
+
+==================================================
+FILA (sobre LinkedList)
+==================================================
+
+--- Caso 1: fila vacia ---
+Vacia: si  Tamano: 0
+dequeue() -> ERROR controlado: dequeue sobre una fila vacia
+front()   -> ERROR controlado: front sobre una fila vacia
+
+--- Caso 2: un solo elemento ---
+enqueue(A) -> front(): A  Tamano: 1
+dequeue() -> A
+Vacia: si
+dequeue() otra vez -> ERROR controlado: dequeue sobre una fila vacia
+
+--- Caso 3: varios elementos (FIFO) ---
+enqueue(A), enqueue(B), enqueue(C) -> frente a la izquierda: [A -> B -> C]
+front(): A  Tamano: 3
+dequeue() -> A
+dequeue() -> B
+dequeue() -> C
+Vacia: si
+
+==================================================
+LISTA DOBLEMENTE LIGADA
+==================================================
+
+--- Caso 1: lista vacia ---
+  adelante: []
+  atras:    []
+  tamano:   0
+find(99) -> nullptr (no existe)
+deleteNode(find(99)) -> ERROR controlado: deleteNode recibio un nodo nulo
+insertAfter(head, 1) -> ERROR controlado: insertAfter recibio un nodo nulo
+
+--- Caso 2: un solo elemento ---
+addFirst(10):
+  adelante: [10]
+  atras:    [10]
+  tamano:   1
+  head == tail: si
+deleteNode(head):
+  adelante: []
+  atras:    []
+  tamano:   0
+  head y tail nulos: si
+
+--- Caso 3: insercion en los extremos y despues de un nodo ---
+addLast(20), addFirst(10), addLast(40):
+  adelante: [10 <-> 20 <-> 40]
+  atras:    [40 <-> 20 <-> 10]
+  tamano:   3
+insertAfter(nodo 20, 30) (en medio):
+  adelante: [10 <-> 20 <-> 30 <-> 40]
+  atras:    [40 <-> 30 <-> 20 <-> 10]
+  tamano:   4
+insertAfter(tail, 50) (tail se actualiza):
+  adelante: [10 <-> 20 <-> 30 <-> 40 <-> 50]
+  atras:    [50 <-> 40 <-> 30 <-> 20 <-> 10]
+  tamano:   5
+  tail ahora es: 50
+
+--- Caso 4: eliminacion en los extremos y en medio ---
+deleteNode(head):
+  adelante: [20 <-> 30 <-> 40 <-> 50]
+  atras:    [50 <-> 40 <-> 30 <-> 20]
+  tamano:   4
+deleteNode(tail):
+  adelante: [20 <-> 30 <-> 40]
+  atras:    [40 <-> 30 <-> 20]
+  tamano:   3
+deleteNode(nodo 30) (en medio):
+  adelante: [20 <-> 40]
+  atras:    [40 <-> 20]
+  tamano:   2
+
+Todas las pruebas terminaron sin cerrar el programa.

@@ -4,6 +4,7 @@
 #include <string>
 #include <chrono>
 #include <cmath>
+#include <map>
 #include "Registro.h"
 #include "Queue.h"
 #include "Stack.h"
@@ -185,22 +186,89 @@ void opcionBuscarDia() {
     }
 }
 
-// TODO: Mostrar logs por dia en orden descendente
-//  1. Si no esta ordenado, avisar (igual que en la opcion 2).
-//  2. Si hayBusqueda es false, llamar a pedirDia().
-//  3. Recorrer la lista como en la opcion 2 y hacer push de cada registro del dia a un Stack<Registro>.
-//  4. Hacer pop hasta que la pila quede vacia, imprimiendo cada registro.
+// Muestra los registros del dia buscado del mas reciente al mas antiguo usando una Pila
 void opcionDescendente() {
-    cout << endl << "Opcion pendiente." << endl;
+    if (!ordenado) {
+        cout << endl << "La lista no esta ordenada. Primero usa la opcion 1." << endl;
+        return;
+    }
+    // si todavia no se ha buscado un dia, lo pedimos
+    if (!hayBusqueda) {
+        cout << endl;
+        if (!pedirDia()) {
+            return;
+        }
+        hayBusqueda = true;
+    }
+
+    // recorremos la lista igual que en la opcion 2, pero metiendo cada registro a la pila
+    Stack<Registro> pila;
+    NodeD<Registro>* aux = registros.getHead();
+    while (aux != nullptr && llaveDia(aux->data) < diaBuscado) {
+        aux = aux->next;
+    }
+    while (aux != nullptr && llaveDia(aux->data) == diaBuscado) {
+        pila.push(aux->data);
+        aux = aux->next;
+    }
+
+    if (pila.isEmpty()) {
+        cout << endl << "No hay registros para el dia " << textoDia << endl;
+        return;
+    }
+
+    // al sacar de la pila salen al reves: del ultimo al primero
+    int total = pila.size();
+    cout << endl << "Registros del " << textoDia << " en orden descendente:" << endl << endl;
+    while (!pila.isEmpty()) {
+        cout << "   " << pila.pop() << endl;
+    }
+    cout << endl << "Total: " << total << endl;
 }
 
-// TODO: Estadisticas del archivo
-//  - Total de registros (registros.getSize()).
-//  - Dia con mas incidentes, tipo de evento mas frecuente e IP que mas aparece,
-//    cada uno con su numero de apariciones.
-//  - Si hay empate, mostrar todos los empatados.
+// Imprime el valor (o valores, si hay empate) que mas veces aparece en el conteo
+void mostrarMaximo(string titulo, map<string, int> &conteo) {
+    int maximo = 0;
+    for (auto &par : conteo) {
+        if (par.second > maximo) {
+            maximo = par.second;
+        }
+    }
+    cout << titulo << " (" << maximo << " apariciones):" << endl;
+    for (auto &par : conteo) {
+        if (par.second == maximo) {
+            cout << "   " << par.first << endl;
+        }
+    }
+}
+
 void opcionEstadisticas() {
-    cout << endl << "Opcion pendiente." << endl;
+    if (registros.isEmpty()) {
+        cout << endl << "No hay registros." << endl;
+        return;
+    }
+
+    // contamos cuantas veces aparece cada dia, cada evento y cada IP
+    map<string, int> porDia;
+    map<string, int> porEvento;
+    map<string, int> porIP;
+    NodeD<Registro>* aux = registros.getHead();
+    while (aux != nullptr) {
+        string dia = aTexto(aux->data).substr(0, 11);   // "Sep 14 2024"
+        porDia[dia]++;
+        porEvento[aux->data.razon]++;
+        porIP[aux->data.ip]++;
+        aux = aux->next;
+    }
+
+    cout << endl << "-------------------------------------------" << endl;
+    cout << "Total de registros: " << registros.getSize() << endl << endl;
+    mostrarMaximo("Dia con mas incidentes", porDia);
+    cout << endl;
+    mostrarMaximo("Tipo de evento mas frecuente", porEvento);
+    cout << endl;
+    mostrarMaximo("IP que aparece mas veces", porIP);
+    cout << "-------------------------------------------" << endl;
 }
 
 int main() {

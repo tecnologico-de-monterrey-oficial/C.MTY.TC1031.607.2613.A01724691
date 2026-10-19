@@ -1,49 +1,54 @@
-# Evidencia 2 — Estructuras de datos lineales en logs de seguridad
+# Evidencia 2 — Analizador de logs con estructuras lineales
 
-## Estructura de carpetas
+Programa en C++ que lee un log de seguridad con una **Fila**, guarda los registros
+en una **lista doblemente ligada**, los ordena con **Merge Sort**, busca por día y
+usa una **Pila** para mostrarlos en orden descendente.
 
-| Carpeta | Para qué sirve |
-|---|---|
-| `data/` | Archivos de entrada: `log608-1.txt` y `log608-2.txt`. Solo se leen. |
-| `src/` | Código fuente principal del proyecto (archivos `.cpp`). |
-| `include/` | Archivos de cabecera: `Node.h`, `LinkedList.h`, `Stack.h`, `Queue.h`, `DoublyLinkedList.h`. |
-| `docs/` | Documento de evidencia (`Evidencia2.pdf` o Word). |
-| `out/` | Archivo generado por la app: `output608.out`. |
+## Video y documento
 
-## Cómo compilar y ejecutar
+[Carpeta de Google Drive](https://drive.google.com/drive/u/1/folders/14Cspz5o75fKL3KHUzPrVOm57BYJ-0MFh)
+
+## Carpetas
+
+- `data/` → logs de entrada (`log607-1.txt`, `log607-2.txt`, `log_invalidos.txt`)
+- `src/` → `main.cpp` (aplicación) y `pruebas.cpp` (pruebas de las estructuras)
+- `include/` → `Node.h`, `LinkedList.h`, `Stack.h`, `Queue.h`, `DoublyLinkedList.h`, `Registro.h`
+- `docs/` → documento de evidencia
+- `out/` → `output608.out` (registros ordenados) y `pruebas.txt`
+
+## Compilar y ejecutar
 
 Desde la carpeta `Evidence2`:
 
-**Parte A — programa de pruebas de las estructuras**
-
 ```bash
-g++ -std=c++11 -Wall -Iinclude src/pruebas.cpp -o pruebas.exe
-./pruebas.exe > out/pruebas.txt
-```
+# Pruebas de las estructuras
+g++ -std=c++11 -Iinclude src/pruebas.cpp -o pruebas.exe
+./pruebas.exe
 
-La salida queda en `out/pruebas.txt` para pegarla en el documento de evidencia.
-
-**Parte B — aplicación de logs**
-
-```bash
-g++ -std=c++11 -O2 -Iinclude src/main.cpp -o evidencia2.exe
+# Aplicación
+g++ -std=c++11 -Iinclude src/main.cpp -o evidencia2.exe
 ./evidencia2.exe
 ```
 
-El programa debe ejecutarse **desde la carpeta `Evidence2`**, porque busca los
-archivos en `data/` y escribe en `out/` con rutas relativas.
+## Formato de fechas
 
-## Formato de fechas esperado
-
-Cada línea del log tiene esta forma:
+Cada línea del log:
 
 ```
 Sep 29 2024 14:37:38 10.14.19.188 Unauthorized Access Attempts
 ```
 
-- **Mes**: tres letras en inglés (`Jan`, `Feb`, ..., `Dec`)
-- **Día**: dos dígitos (`01` a `31`)
-- **Año**: cuatro dígitos
-- **Hora**: `HH:MM:SS` en formato de 24 horas
-- **IP**: dirección IPv4
-- **Razón**: texto libre, puede tener varias palabras
+- Mes: `Jan`, `Feb`, ..., `Dec`
+- Día: `01` a `31` (debe existir en ese mes)
+- Año: 4 dígitos
+- Hora: `HH:MM:SS` (24 horas)
+
+Para buscar por día se escribe solo la fecha: `Sep 14 2024`
+
+## Menú
+
+1. Ordenar por fecha y hora (Merge Sort)
+2. Buscar logs por día
+3. Mostrar logs del día en orden descendente (Pila)
+4. Estadísticas del archivo
+0. Salir

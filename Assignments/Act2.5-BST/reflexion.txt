@@ -1,0 +1,20 @@
+¿Qué aprendiste al implementar estos métodos más complejos?
+
+Aprendí a entender mejor cómo funcionan los árboles binarios de búsqueda y cómo se relacionan sus nodos. También aprendí a utilizar funciones más complejas para calcular la altura del árbol, encontrar los ancestros de un nodo y saber en qué nivel se encuentra. Al principio se me complicó un poco, pero con la práctica fui entendiendo mejor.
+
+
+¿Qué tan útil fue Copilot en esta actividad?
+
+Copilot fue bastante útil porque me ayudó a escribir algunas partes del código más rápido y me dio ideas para resolver funciones que no sabía cómo hacer. También me ayudó a entender algunos errores y encontrar otras formas de solucionar los problemas.
+
+¿Hubo momentos en los que Copilot no te dio la solución correcta? ¿Cómo lo resolviste?
+
+Sí, hubo algunas ocasiones en las que Copilot me dio código que tenía errores o que no hacía exactamente lo que necesitaba. Para resolverlo tuve que revisar las funciones, entender qué estaba fallando y hacer diferentes pruebas hasta que el programa funcionara correctamente.
+
+¿Consideras que usar Copilot te ayuda a aprender o puede limitar tu comprensión si se usa mal?
+
+Considero que Copilot es una herramienta que ayuda bastante a aprender programación, especialmente cuando no entiendes cómo resolver algo. Sin embargo, también puede afectar tu aprendizaje si solamente copias y pegas el código sin revisarlo. Creo que lo importante es usarlo como apoyo y entender lo que estás programando.
+
+¿Qué harías diferente la próxima vez para aprender más?
+
+La próxima vez intentaría resolver más partes del código por mi cuenta antes de pedirle ayuda a Copilot. También dedicaría más tiempo a revisar cómo funciona cada método y hacer pruebas con diferentes valores. Creo que así podría mejorar mi lógica de programación y depender menos de la inteligencia artificial.

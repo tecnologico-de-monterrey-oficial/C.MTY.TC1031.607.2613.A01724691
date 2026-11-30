@@ -41,12 +41,12 @@ int diasDelMes(int mes, int anio) {
     return dias[mes - 1];
 }
 
-// quita espacios al inicio y al final
+// quita espacios (y el '\r' de Windows) al inicio y al final
 string recorta(string s) {
     int i = 0;
     int j = (int)s.size() - 1;
-    while (i <= j && (s[i] == ' ' || s[i] == '\t')) i++;
-    while (j >= i && (s[j] == ' ' || s[j] == '\t')) j--;
+    while (i <= j && esBlanco(s[i])) i++;
+    while (j >= i && esBlanco(s[j])) j--;
     return s.substr(i, j - i + 1);
 }
 

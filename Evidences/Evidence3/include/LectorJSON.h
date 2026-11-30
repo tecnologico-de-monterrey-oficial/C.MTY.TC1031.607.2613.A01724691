@@ -26,6 +26,11 @@ struct ObjetoJSON {
     string error;
 };
 
+// Espacio, tabulador o salto de linea (incluye el '\r' de Windows)
+bool esBlanco(char c) {
+    return c == ' ' || c == '\t' || c == '\n' || c == '\r';
+}
+
 // Busca un campo por nombre. Regresa nullptr si no existe.
 const Campo* buscarCampo(const ObjetoJSON &obj, string nombre) {
     for (int i = 0; i < (int)obj.campos.size(); i++) {
@@ -45,8 +50,7 @@ private:
     bool fin() { return pos >= (int)texto.size(); }
 
     void saltaEspacios() {
-        while (!fin() && (texto[pos] == ' ' || texto[pos] == '\t' ||
-                          texto[pos] == '\n' || texto[pos] == '\r')) {
+        while (!fin() && esBlanco(texto[pos])) {
             if (texto[pos] == '\n') linea++;
             pos++;
         }
@@ -90,7 +94,7 @@ private:
     bool leerSimple(string &salida, string &error) {
         salida = "";
         while (!fin() && texto[pos] != ',' && texto[pos] != '}' && texto[pos] != ']' &&
-               texto[pos] != ' ' && texto[pos] != '\n' && texto[pos] != '\r' && texto[pos] != '\t') {
+               !esBlanco(texto[pos])) {
             salida += texto[pos];
             pos++;
         }

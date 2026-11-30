@@ -75,9 +75,6 @@ int leerOpcion(string mensaje, int min, int max) {
             return -1;
         }
         linea = recorta(linea);
-        if (linea.size() > 0 && linea[linea.size() - 1] == '\r') {
-            linea = recorta(linea.substr(0, linea.size() - 1));
-        }
         if (!esNumero(linea) || linea.size() > 6) {
             cout << "  Escribe un numero del " << min << " al " << max << "." << endl;
             continue;

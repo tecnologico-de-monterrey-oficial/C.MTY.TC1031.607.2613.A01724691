@@ -6,7 +6,7 @@ con un **BST** y saca el top 10 de IPs con un **MaxHeap**.
 
 ## Video y documento
 
-_(pendiente: link a la carpeta de Google Drive)_
+[Carpeta de Google Drive](https://drive.google.com/drive/u/1/folders/1TmGShoPDXj-JEK86DM9rLg5ejm41mkaY)
 
 ## Carpetas
 
@@ -71,7 +71,7 @@ Nov 13 2024 04:46:01 10.14.14.131 SQL Injection Attempt
 1. Ordenar de mayor a menor (MaxHeap) → `out/output608-1.out`
 2. Ordenar de menor a mayor (MinHeap) → `out/output608-2.out`
 3. Top 10 de IPs con más registros (BST + MaxHeap, empates por IP menor)
-4. Buscar una IP (BST) — *pendiente*
+4. Buscar una IP (BST): apariciones, comparaciones, altura y ⌈log₂ n⌉
 5. Salir
 
 En las opciones 1 y 2 se pide una predicción de cómo crecen las comparaciones al

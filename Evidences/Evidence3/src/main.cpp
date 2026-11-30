@@ -214,10 +214,12 @@ void opcionTop10() {
     cout << "Top 10 de IPs con mas registros" << endl << endl;
     cout << "Lugar   IP                 Registros" << endl;
     int lugar = 0;
+    int ultimoTotal = 0;
     while (!heap.empty() && lugar < 10) {
         Conteo<IP> c = heap.top();
         heap.pop();
         lugar++;
+        ultimoTotal = c.total;
 
         string ip = c.llave.texto;
         cout << "  " << lugar << (lugar < 10 ? "     " : "    ") << ip;
@@ -225,8 +227,66 @@ void opcionTop10() {
         cout << c.total << endl;
     }
 
+    // Empate en el lugar 10: se cuentan las que siguen con el mismo numero
+    int empatadas = 0;
+    while (!heap.empty() && heap.top().total == ultimoTotal) {
+        heap.pop();
+        empatadas++;
+    }
     cout << endl;
+    if (empatadas == 1) {
+        cout << "Hay 1 IP mas con " << ultimoTotal << " registros fuera del top 10" << endl;
+    } else if (empatadas > 1) {
+        cout << "Hay " << empatadas << " IPs mas con " << ultimoTotal
+             << " registros fuera del top 10" << endl;
+    } else {
+        cout << "No hay empates en el lugar " << lugar << "." << endl;
+    }
+    cout << "(Empates dentro del top: va primero la IP menor)" << endl;
     cout << "IPs distintas: " << arbolIPs.size() << endl;
+    cout << "-------------------------------------------" << endl;
+}
+
+// ----------------------------------------------------------------------
+// Opcion 4: buscar una IP en el BST
+// ----------------------------------------------------------------------
+
+void opcionBuscarIP() {
+    IP ip;
+    while (true) {
+        cout << endl << "IP a buscar (ejemplo: 10.14.14.131, Enter para regresar): ";
+        string texto;
+        if (!getline(cin, texto)) return;
+        texto = recorta(texto);
+        if (texto == "") return;
+
+        string motivo;
+        if (leerIP(texto, ip, motivo)) break;
+        cout << "ERROR: " << motivo << " (deben ser 4 numeros de 0 a 255 separados por punto)" << endl;
+    }
+
+    int comparaciones;
+    int veces = arbolIPs.search(ip, comparaciones);
+    int n = arbolIPs.size();
+    int altura = arbolIPs.height();
+    int logN = n > 0 ? (int)ceil(log2(n)) : 0;
+
+    cout << endl << "-------------------------------------------" << endl;
+    if (veces > 0) {
+        cout << "La IP " << ip.texto << " aparece " << veces
+             << (veces == 1 ? " vez" : " veces") << " en el archivo." << endl;
+    } else {
+        cout << "No hay registros para la IP " << ip.texto << "." << endl;
+    }
+    cout << endl;
+    cout << "Comparaciones de la busqueda: " << comparaciones << endl;
+    cout << "Altura actual del BST:        " << altura << " niveles" << endl;
+    cout << "IPs distintas (n):            " << n << endl;
+    cout << "ceil(log2 n):                 " << logN << "  (altura de un arbol balanceado)" << endl;
+    if (logN > 0) {
+        cout << "Altura / ceil(log2 n):        " << (double)altura / logN << endl;
+    }
+    cout << "(La busqueda nunca hace mas comparaciones que la altura del arbol)" << endl;
     cout << "-------------------------------------------" << endl;
 }
 
@@ -274,7 +334,7 @@ int main() {
             } else if (opcion == 3) {
                 opcionTop10();
             } else if (opcion == 4) {
-                cout << endl << "Opcion en construccion." << endl;
+                opcionBuscarIP();
             }
         } catch (exception &e) {
             cout << endl << "ERROR inesperado: " << e.what() << endl;

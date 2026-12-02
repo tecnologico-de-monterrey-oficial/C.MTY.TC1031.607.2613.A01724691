@@ -1,0 +1,8 @@
+| Funcion | m | Vacias | Lista mas larga | Bloque mas largo |
+|---|---|---|---|---|
+| h(k) = numero mod m | 31 | 14 | 4 | 26 |
+| h(k) = numero mod m | 67 | 42 | 2 | 4 |
+| Polinomial base 31 (con la A) | 31 | 21 | 7 | 28 |
+| Polinomial base 31 (con la A) | 67 | 42 | 2 | 6 |
+| La mia (prefijo y final) | 31 | 11 | 2 | 17 |
+| La mia (prefijo y final) | 67 | 42 | 2 | 4 |

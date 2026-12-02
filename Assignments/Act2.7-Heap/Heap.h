@@ -1,85 +1,159 @@
-#ifndef Heap_H
-#define Heap_H
+#ifndef Heap_h
+#define Heap_h
 
 #include <iostream>
 #include <vector>
 #include <stdexcept>
 using namespace std;
 
-// Max-Heap: el dato más grande siempre está en la posición 0
-// Para el nodo i: padre = (i - 1) / 2, hijo izq = 2i + 1, hijo der = 2i + 2
+// Max Heap -> el mas grande siempre queda en la posicion 0
 template <typename T>
 class Heap {
 private:
-    vector<T> data;
+    vector<T> heap;
     void swap(int a, int b);
+    void shiftDown(int aux, int n);
 public:
-    Heap() {}
-    void push(T value);
-    void pop();
+    Heap() {};
+    Heap(vector<T> list);
+    void push(T data);
+    T pop();
     T top();
-    bool isEmpty() { return data.empty(); }
-    int getSize() { return data.size(); }
+    bool empty();
+    int size();
+    vector<T> heapSort();
     void print();
+    void printTree(int index, int space);
 };
+
+// shiftdown
+// n = hasta donde llega el heap (lo necesito para el heapSort)
+template <typename T>
+void Heap<T>::shiftDown(int aux, int n) {
+    // obtenemos el ultimo parent
+    int lastParent = n / 2 - 1;
+    while (aux <= lastParent) {
+        // indice del primer hijo
+        int first = aux * 2 + 1;
+        int elder;
+        if (first == n - 1) {
+            // solo tiene un hijo
+            elder = first;
+        } else {
+            // tiene dos hijos, vemos cual es mayor
+            int second = aux * 2 + 2;
+            elder = (heap[first] > heap[second]) ? first : second;
+        }
+        // si el hijo mayor es mas grande que aux los cambiamos
+        if (heap[elder] > heap[aux]) {
+            swap(aux, elder);
+            aux = elder;
+        } else {
+            aux = lastParent + 1;
+        }
+    }
+}
+
+// constructor en base a una lista
+template <typename T>
+Heap<T>::Heap(vector<T> list) {
+    heap = list;
+    // desde el ultimo padre hasta la raiz
+    int parent = (int)heap.size() / 2 - 1;
+    while (parent >= 0) {
+        shiftDown(parent, heap.size());
+        parent--;
+    }
+}
 
 template <typename T>
 void Heap<T>::swap(int a, int b) {
-    T temp = data[a];
-    data[a] = data[b];
-    data[b] = temp;
+    T temp = heap[a];
+    heap[a] = heap[b];
+    heap[b] = temp;
 }
 
-// Agrega al final y lo sube mientras sea mayor que su padre
 template <typename T>
-void Heap<T>::push(T value) {
-    data.push_back(value);
-    int i = data.size() - 1;
-    while (i > 0 && data[(i - 1) / 2] < data[i]) {
-        swap(i, (i - 1) / 2);
-        i = (i - 1) / 2;
+void Heap<T>::push(T data) {
+    // lo agrego al final
+    heap.push_back(data);
+    int index = heap.size() - 1;
+    int father = (index - 1) / 2;
+    // lo voy subiendo mientras sea mayor que su papa
+    while (index > 0 && heap[index] > heap[father]) {
+        swap(index, father);
+        index = father;
+        father = (index - 1) / 2;
     }
 }
 
-// Quita el mayor: pone el último en la raíz y lo baja mientras algún hijo sea mayor
 template <typename T>
-void Heap<T>::pop() {
-    if (data.empty()) {
-        throw out_of_range("El heap esta vacio");
+T Heap<T>::pop() {
+    if (heap.size() > 0) {
+        T data = heap[0];
+        heap[0] = heap[heap.size() - 1];
+        heap.pop_back();
+        shiftDown(0, heap.size());
+        return data;
     }
-    data[0] = data.back();
-    data.pop_back();
-
-    int i = 0;
-    int n = data.size();
-    while (true) {
-        int left = 2 * i + 1;
-        int right = 2 * i + 2;
-        int bigger = i;
-        if (left < n && data[bigger] < data[left]) bigger = left;
-        if (right < n && data[bigger] < data[right]) bigger = right;
-        if (bigger == i) break;
-        swap(i, bigger);
-        i = bigger;
-    }
+    throw out_of_range("Heap is empty");
 }
 
-// Regresa el mayor sin quitarlo
 template <typename T>
 T Heap<T>::top() {
-    if (data.empty()) {
-        throw out_of_range("El heap esta vacio");
+    if (heap.size() == 0) {
+        throw out_of_range("Heap is empty");
     }
-    return data[0];
+    return heap[0];
+}
+
+template <typename T>
+bool Heap<T>::empty() {
+    return heap.size() == 0;
+}
+
+template <typename T>
+int Heap<T>::size() {
+    return heap.size();
+}
+
+// heapSort ascendente
+// mando el mayor al final, achico el heap y vuelvo a acomodar
+// lo hago sobre una copia para no perder el heap
+template <typename T>
+vector<T> Heap<T>::heapSort() {
+    vector<T> copia = heap;
+    for (int i = heap.size() - 1; i > 0; i--) {
+        swap(0, i);
+        shiftDown(0, i);
+    }
+    vector<T> ordenado = heap;
+    heap = copia;
+    return ordenado;
 }
 
 template <typename T>
 void Heap<T>::print() {
-    cout << "[ ";
-    for (int i = 0; i < (int)data.size(); i++) {
-        cout << data[i] << " ";
+    for (int i = 0; i < heap.size(); i++) {
+        cout << heap[i] << " ";
     }
-    cout << "]  (size = " << data.size() << ")" << endl;
+    cout << endl;
 }
 
-#endif
+// print del tree
+template <typename T>
+void Heap<T>::printTree(int index, int space) {
+    if (index >= heap.size()) {
+        return;
+    }
+    space += 5;
+    printTree(2 * index + 2, space);
+    cout << endl;
+    for (int i = 5; i < space; i++) {
+        cout << " ";
+    }
+    cout << heap[index] << "\n";
+    printTree(2 * index + 1, space);
+}
+
+#endif /* Heap_h */

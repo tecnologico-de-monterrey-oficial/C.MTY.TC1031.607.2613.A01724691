@@ -1,0 +1,119 @@
+
+==================================================
+NORMALIZACION Y FORMATO
+==================================================
+  [OK]    la tabla Latin Extended-A tiene 128 letras
+  [OK]    Málaga -> malaga
+  [OK]    MÁLAGA -> malaga
+  [OK]    Östersund -> ostersund
+  [OK]    espacios extra -> "santiago de compostela"
+  [OK]    Kraków -> krakow
+  [OK]    Wrocław -> wroclaw (l con barra)
+  [OK]    Höfn -> hofn
+  [OK]    Malaga en Latin-1 (byte 0xE1) -> malaga
+  [OK]    anchoVisible("Málaga") = 6 (aunque son 7 bytes)
+  [OK]    formatoTiempo(125) = 2:05
+  [OK]    formatoTiempo(1730) = 28:50 (pasa de 24 h)
+
+==================================================
+VALIDACION DE RENGLONES
+==================================================
+  [OK]    renglon valido: tren 2:45 = 165 min, 625 km; carro 7:11 = 431 min
+  [OK]    sin tren: tren.existe = false, carro.existe = true
+  [OK]    horas de mas de 24 (30:15) es valido
+  [OK]    4 campos -> invalido: tiene 4 campos (se esperan 6)
+  [OK]    destino vacio -> invalido: ciudad de destino vacia
+  [OK]    Bern -> BERN -> invalido: origen y destino son la misma ciudad (Bern)
+  [OK]    1:75 -> invalido: tiempo de tren invalido: "1:75" (se espera h:mm con minutos 00-59)
+  [OK]    1:5 -> invalido: tiempo de tren invalido: "1:5" (se espera h:mm con minutos 00-59)
+  [OK]    -170 km -> invalido: distancia de tren invalida: "-170" (se espera un entero positivo)
+  [OK]    0 km -> invalido: distancia de tren invalida: "0" (se espera un entero positivo)
+  [OK]    tren incompleto -> invalido: datos de tren incompletos (tiempo "2:20", distancia "")
+  [OK]    sin tren ni carro -> invalido: no tiene datos de tren ni de carro
+
+==================================================
+TABLA HASH (encadenamiento, polinomial base 31)
+==================================================
+  [OK]    h("abc") con m = 11 es 5 (calculado a mano)
+  [OK]    primer caracter: h("abc") = 97 mod 11 = 9
+  [OK]    primoMayorIgual: 22 -> 23, 46 -> 47, 94 -> 97
+  [OK]    tabla nueva: m = 11, n = 0
+  m despues de cada insercion: [11, 11, 11, 11, 11, 11, 11, 11, 23, 23, 23, 23, 23, 23, 23, 23, 23, 47, 47, 47]
+  [OK]    el primer rehash ocurre al insertar la 9a clave (11 -> 23)
+  [OK]    el segundo rehash ocurre en la 18a clave (23 -> 47)
+  [OK]    n = 20, 2 rehashes
+  [OK]    insertar una clave repetida regresa false
+  [OK]    y no cambia n
+  [OK]    despues de los rehash todas las claves se encuentran con su valor
+  [OK]    buscar una clave que no esta regresa -1 (2 comparaciones)
+  [OK]    estadisticas consistentes: vacias = 35, lista mas larga = 2
+Tabla hash (polinomial base 31, encadenamiento)
+  m (casillas)          : 47
+  n (ciudades)          : 20
+  alfa = n/m            : 0.426
+  casillas vacias       : 35
+  lista mas larga       : 2
+  rehashes              : 2
+
+==================================================
+MERGE SORT
+==================================================
+  [0, 1, 2, 3, 5, 5, 6, 9]  (16 comparaciones)
+  [OK]    ordena [5,2,9,1,5,6,0,3] -> [0,1,2,3,5,5,6,9]
+  [OK]    comparaciones <= n log2 n = 24
+  [OK]    vector vacio: 0 comparaciones
+
+==================================================
+MIN-HEAP (Heap<Estado, Menor<Estado>>, Evidencia 3)
+==================================================
+  salen: [(10,2), (10,3), (30,4), (40,1), (50,0)]
+  [OK]    sale el menor costo; en empate el vertice menor
+
+==================================================
+GRAFO: lista de adyacencias, BFS y DFS
+==================================================
+  [OK]    6 vertices y 8 aristas
+  [OK]    vecinos de A ordenados: B, C, D
+  [OK]    dirigido: B->A existe, E->D no
+  BFS desde A: ABCDE  niveles [0, 1, 1, 1, 2, -1]
+  [OK]    BFS desde A = A B C D E
+  [OK]    niveles: A0 B1 C1 D1 E2, F no alcanzable (-1)
+  DFS desde A: ABDEC
+  [OK]    DFS (preorden) desde A = A B D E C
+  [OK]    DFS desde E (sin salidas) = E
+
+==================================================
+DIJKSTRA (min-heap propio, eliminacion perezosa)
+==================================================
+  Tren km A->D: ABD 200 km 2:00  push 5 pop 5 descartados 1 relajaciones 4
+  [OK]    tren, mas corta A->D = A-B-D, 200 km, 2:00, 2 tramos
+  [OK]    contadores: push 5, pop 5, descartados 1, relajaciones 4
+  Tren min A->D: AD 500 km 0:30  push 4 pop 4 descartados 0 relajaciones 3
+  [OK]    tren, mas rapida A->D = A-D, 500 km, 0:30 (diferente de la mas corta)
+  [OK]    contadores: push 4, pop 4, descartados 0, relajaciones 3
+  [OK]    tren A->E: no hay ruta (D->E solo existe en carro)
+  [OK]    carro, mas corta A->E = A-B-D-E, 210 km, 3:00, 3 tramos
+  [OK]    carro, mas rapida A->E es la misma ruta
+  [OK]    A->F: no hay ruta por ningun medio (F solo tiene salida)
+
+==================================================
+B.3 EXPERIMENTO: polinomial vs. primer caracter
+==================================================
+  Ciudades: 85 (mismo rehash: m = 11, alfa > 0.75 -> primo >= 2m)
+
+                                    Polinomial    Primer caracter
+  m final                           197           197
+  alfa                              0.431         0.431
+  casillas vacias                   127           176
+  lista mas larga                   3             15
+  rehashes                          4             4
+  comparaciones prom. (exitosa)     1.200         3.647
+
+  Letras iniciales distintas: 21; la mas comun es 'b' con 15 ciudades.
+  Con 'primer caracter' a lo mas se usan 21 casillas sin importar m.
+  [OK]    las dos tablas tienen el mismo n y el mismo m (mismo rehash)
+  [OK]    lista mas larga (primer caracter) = ciudades con la letra mas comun
+  [OK]    la polinomial tiene listas mas cortas
+
+==================================================
+Pruebas: 58   OK: 58   FALLAS: 0

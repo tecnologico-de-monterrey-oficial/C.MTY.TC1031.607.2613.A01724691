@@ -1,0 +1,801 @@
+
+==============================================================
+CARGA DE data/EuropeCities2026.csv
+==============================================================
+Renglones descartados:
+  Linea 44: origen y destino son la misma ciudad (Bern)
+      "Bern,Bern,0:00,0,0:00,0"
+  Linea 55: tiempo de tren invalido: "1:75" (se espera h:mm con minutos 00-59)
+      "Lyon,Geneva,1:75,150,1:40,151"
+  Linea 68: tiene 4 campos (se esperan 6)
+      "Graz,Vienna,2:35,210"
+  Linea 103: ciudad de destino vacia
+      "Turku,,2:10,180,2:00,170"
+  Linea 118: distancia de tren invalida: "-170" (se espera un entero positivo)
+      "Porto,Vigo,2:20,-170,1:45,160"
+  Linea 191: conexion repetida Riga -> Tallinn (se conserva la primera)
+      "Riga,Tallinn,5:50,342,4:30,330"
+  Linea 236: no tiene datos de tren ni de carro
+      "Akureyri,Höfn,,,,"
+
+Renglones leidos      : 237 (sin contar el encabezado)
+Renglones validos     : 230
+Renglones descartados : 7
+Ciudades (vertices)   : 85
+Conexiones (aristas)  : 230
+Tabla hash (polinomial base 31, encadenamiento)
+  m (casillas)          : 197
+  n (ciudades)          : 85
+  alfa = n/m            : 0.431
+  casillas vacias       : 127
+  lista mas larga       : 3
+  rehashes              : 4
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+1. CIUDADES EN ORDEN ALFABETICO
+==============================================================
+Hay 85 ciudades. Antes de ordenar, tu prediccion:
+  En que posicion (1 a 85) quedara Malaga?
+  >   En que posicion quedara Ostersund?
+  >   Que pasaria si se compararan los string originales (sin normalizar)?
+  > 
+Algoritmo     : Merge Sort (por nombre normalizado; empate -> nombre original)
+Ciudades      : 85
+Comparaciones : 432
+
+    1. Aberdeen
+    2. Akureyri
+    3. Amsterdam
+    4. Ankara
+    5. Athens
+    6. Barcelona
+    7. Bari
+    8. Belfast
+    9. Belgrade
+   10. Bergen
+   11. Berlin
+   12. Bern
+   13. Bialystok
+   14. Birmingham
+   15. Bologna
+   16. Bordeaux
+   17. Bristol
+   18. Brussels
+   19. Bucharest
+   20. Budapest
+   21. Catania
+   22. Cologne
+   23. Copenhagen
+   24. Cork
+   25. Dublin
+   26. Dubrovnik
+   27. Edinburgh
+   28. Faro
+   29. Florence
+   30. Frankfurt
+   31. Gdansk
+   32. Glasgow
+   33. Hamburg
+   34. Helsinki
+   35. Höfn
+   36. Holyhead
+   37. Istanbul
+   38. Kiruna
+   39. Klaipeda
+   40. Krakow
+   41. Lisboa
+   42. Ljubljana
+   43. London
+   44. Lyon
+   45. Madrid
+   46. Málaga
+   47. Marseille
+   48. Milan
+   49. Montpellier
+   50. Munich
+   51. Napoles
+   52. Nice
+   53. Oslo
+   54. Östersund
+   55. Pamplona
+   56. Paris
+   57. Patras
+   58. Penzance
+   59. Porto
+   60. Poznan
+   61. Prague
+   62. Rennes
+   63. Reykjavik
+   64. Riga
+   65. Rome
+   66. Rovaniemi
+   67. Santander
+   68. Santiago de Compostela
+   69. Sevilla
+   70. Skopje
+   71. Sofia
+   72. Split
+   73. Stockholm
+   74. Tallinn
+   75. Thessaloniki
+   76. Trondheim
+   77. Turku
+   78. Valencia
+   79. Venice
+   80. Vienna
+   81. Vilnius
+   82. Warsaw
+   83. Westport
+   84. Wroclaw
+   85. Zagreb
+
+Resultado vs. prediccion
+  Ciudad      Normalizado   String original   Tu prediccion
+  Málaga      46            50                (sin prediccion)
+  Östersund   54            85                (sin prediccion)
+  (ordenar los string originales tomo 429 comparaciones)
+  Tu prediccion sobre los string originales: (sin prediccion)
+  Con los string originales se comparan los bytes UTF-8: la letra acentuada
+  empieza con el byte 0xC3, que es mayor que cualquier letra ASCII. Por eso
+  Malaga queda despues de Munich y Ostersund queda al final, despues de Zagreb.
+  Ademas 'Z' < 'a', asi que un nombre en minusculas iria despues de todos.
+
+Archivo generado: out/output602-1.out
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+2. LISTA DE ADYACENCIAS
+==============================================================
+Aberdeen -> Edinburgh (tren 3:50 262 km | carro 2:54 250 km)
+Akureyri -> Reykjavik (tren - | carro 4:48 388 km)
+Amsterdam -> Berlin (tren 3:19 650 km | carro 7:17 657 km), Brussels (tren 2:25 214 km | carro 2:54 208 km), Cologne (tren 3:20 220 km | carro 2:54 208 km)
+Ankara -> Istanbul (tren 5:36 576 km | carro 4:30 433 km)
+Athens -> Patras (tren 4:40 220 km | carro 2:21 211 km), Thessaloniki (tren 5:23 502 km | carro 5:27 502 km)
+Barcelona -> Madrid (tren 2:45 625 km | carro 7:11 623 km), Montpellier (tren 1:55 160 km | carro 3:42 344 km), Sevilla (tren 5:40 550 km | carro 9:49 994 km), Valencia (tren 3:15 310 km | carro 3:38 349 km)
+Bari -> Patras (tren 16:30 970 km | carro 13:11 653 km)
+Belfast -> Dublin (tren 3:00 270 km | carro 1:48 167 km)
+Belgrade -> Bucharest (tren 9:25 620 km | carro 8:23 595 km), Budapest (tren 8:30 412 km | carro 5:48 400 km), Skopje (tren 4:15 250 km | carro 4:26 432 km), Sofia (tren 11:25 482 km | carro 4:27 391 km), Zagreb (tren 5:30 357 km | carro 4:04 398 km)
+Bergen -> Oslo (tren 7:15 519 km | carro 6:45 500 km)
+Berlin -> Amsterdam (tren 3:19 650 km | carro 7:28 656 km), Cologne (tren 2:58 507 km | carro 6:39 574 km), Hamburg (tren 1:44 280 km | carro 3:50 280 km), Munich (tren 5:19 585 km | carro 6:23 586 km), Poznan (tren 2:59 274 km | carro 3:12 272 km), Prague (tren 4:25 267 km | carro 4:01 350 km)
+Bern -> Frankfurt (tren 4:47 460 km | carro 4:40 421 km), Lyon (tren 3:50 240 km | carro 3:23 307 km), Milan (tren 3:35 260 km | carro 4:32 353 km), Rome (tren 7:20 580 km | carro 10:28 851 km)
+Bialystok -> Vilnius (tren 4:24 322 km | carro 4:23 303 km), Warsaw (tren 3:20 214 km | carro 2:15 200 km)
+Birmingham -> Edinburgh (tren 4:47 442 km | carro 5:18 420 km), Holyhead (tren 4:18 344 km | carro 4:23 344 km), London (tren 1:24 193 km | carro 2:11 169 km)
+Bologna -> Florence (tren 1:30 114 km | carro 1:27 111 km), Milan (tren 1:14 67 km | carro 2:45 227 km)
+Bordeaux -> Lyon (tren 2:41 459 km | carro 5:24 554 km), Madrid (tren 7:45 673 km | carro 7:10 670 km), Paris (tren 2:04 516 km | carro 5:50 580 km)
+Bristol -> London (tren 1:33 152 km | carro 2:15 153 km)
+Brussels -> Amsterdam (tren 2:25 214 km | carro 2:54 208 km), Cologne (tren 1:45 190 km | carro 2:25 212 km), Frankfurt (tren 4:18 457 km | carro 4:45 515 km), London (tren 2:03 380 km | carro 5:12 358 km), Paris (tren 1:22 304 km | carro 3:25 310 km)
+Bucharest -> Belgrade (tren 9:25 620 km | carro 8:07 599 km), Budapest (tren 8:50 513 km | carro 6:10 520 km), Sofia (tren 7:40 487 km | carro 5:40 410 km)
+Budapest -> Belgrade (tren 8:30 412 km | carro 5:48 400 km), Bucharest (tren 8:50 513 km | carro 6:10 520 km), Krakow (tren 6:15 470 km | carro 4:42 410 km), Ljubljana (tren 10:06 490 km | carro 4:45 463 km), Vienna (tren 2:56 248 km | carro 2:35 240 km), Zagreb (tren 5:36 360 km | carro 4:32 330 km)
+Catania -> Napoles (tren 6:20 310 km | carro 4:52 300 km)
+Cologne -> Amsterdam (tren 3:20 220 km | carro 2:54 208 km), Berlin (tren 2:58 507 km | carro 6:28 574 km), Brussels (tren 1:45 190 km | carro 2:25 212 km), Frankfurt (tren 1:25 165 km | carro 1:48 190 km)
+Copenhagen -> Hamburg (tren 6:44 618 km | carro 5:30 550 km), Oslo (tren 7:45 570 km | carro 8:30 600 km), Stockholm (tren 5:20 550 km | carro 6:30 650 km)
+Cork -> Dublin (tren 3:15 266 km | carro 2:45 270 km)
+Dublin -> Belfast (tren 3:00 270 km | carro 1:46 166 km), Cork (tren 3:15 266 km | carro 2:45 270 km), Holyhead (tren 1:25 224 km | carro 2:15 224 km), Westport (tren 3:30 234 km | carro 2:55 236 km)
+Dubrovnik -> Split (tren - | carro 3:02 229 km)
+Edinburgh -> Aberdeen (tren 3:50 262 km | carro 2:54 250 km), Birmingham (tren 4:47 442 km | carro 5:18 420 km), Glasgow (tren 1:14 79 km | carro 1:16 80 km)
+Faro -> Lisboa (tren 4:10 275 km | carro 2:30 212 km), Sevilla (tren 5:10 274 km | carro 3:50 300 km)
+Florence -> Bologna (tren 1:30 114 km | carro 1:31 112 km), Rome (tren 1:25 276 km | carro 3:45 280 km), Venice (tren 2:30 285 km | carro 3:15 270 km)
+Frankfurt -> Bern (tren 4:47 460 km | carro 4:57 420 km), Brussels (tren 4:18 457 km | carro 4:45 515 km), Cologne (tren 1:25 165 km | carro 1:48 190 km), Hamburg (tren 3:02 494 km | carro 4:20 426 km), Munich (tren 3:30 494 km | carro 4:20 426 km), Paris (tren 3:07 580 km | carro 6:22 580 km)
+Gdansk -> Warsaw (tren 4:50 321 km | carro 4:30 330 km)
+Glasgow -> Edinburgh (tren 1:14 79 km | carro 1:16 80 km)
+Hamburg -> Berlin (tren 1:44 280 km | carro 3:50 280 km), Copenhagen (tren 6:44 618 km | carro 5:30 550 km), Frankfurt (tren 3:02 494 km | carro 4:20 426 km), Munich (tren 5:52 631 km | carro 6:03 786 km)
+Helsinki -> Rovaniemi (tren 9:58 610 km | carro 11:18 875 km), Tallinn (tren 3:50 328 km | carro 5:10 419 km), Turku (tren 3:20 187 km | carro 2:45 169 km)
+Höfn -> Reykjavik (tren - | carro 5:55 458 km)
+Holyhead -> Birmingham (tren 4:18 344 km | carro 4:23 344 km), Dublin (tren 1:25 224 km | carro 2:15 224 km)
+Istanbul -> Ankara (tren 5:36 576 km | carro 4:51 434 km), Sofia (tren 11:40 789 km | carro 6:30 530 km)
+Kiruna -> Stockholm (tren 14:37 1300 km | carro 12:01 1402 km)
+Klaipeda -> Vilnius (tren 4:52 313 km | carro 3:25 312 km)
+Krakow -> Budapest (tren 6:15 470 km | carro 4:42 410 km), Warsaw (tren 3:20 239 km | carro 2:30 230 km)
+Lisboa -> Faro (tren 4:10 275 km | carro 2:30 212 km), Porto (tren 2:50 310 km | carro 3:00 310 km)
+Ljubljana -> Budapest (tren 10:06 490 km | carro 4:45 463 km), Venice (tren 2:45 165 km | carro 2:15 150 km), Zagreb (tren 2:51 166 km | carro 2:20 160 km)
+London -> Birmingham (tren 1:24 193 km | carro 2:11 169 km), Bristol (tren 1:33 152 km | carro 2:15 153 km), Brussels (tren 2:03 380 km | carro 5:12 358 km), Paris (tren 2:15 346 km | carro 5:30 460 km), Penzance (tren 5:37 553 km | carro 6:21 462 km)
+Lyon -> Bern (tren 3:50 240 km | carro 3:26 307 km), Bordeaux (tren 2:41 459 km | carro 5:24 554 km), Marseille (tren 1:40 314 km | carro 2:30 180 km), Paris (tren 2:00 490 km | carro 2:44 480 km)
+Madrid -> Barcelona (tren 2:30 625 km | carro 6:25 626 km), Bordeaux (tren 7:45 673 km | carro 7:10 670 km), Málaga (tren 2:40 504 km | carro 5:15 450 km), Pamplona (tren 5:20 325 km | carro 4:05 300 km), Santander (tren 3:50 400 km | carro 4:20 440 km), Santiago de Compostela (tren 7:45 610 km | carro 5:20 500 km), Sevilla (tren 2:35 474 km | carro 2:55 430 km), Valencia (tren 2:35 309 km | carro 3:30 350 km)
+Málaga -> Madrid (tren 2:40 504 km | carro 5:15 450 km)
+Marseille -> Lyon (tren 1:40 314 km | carro 2:30 180 km), Montpellier (tren 1:18 150 km | carro 1:30 140 km), Nice (tren 2:53 180 km | carro 2:30 170 km)
+Milan -> Bern (tren 3:35 260 km | carro 4:22 350 km), Bologna (tren 1:14 67 km | carro 2:42 219 km), Munich (tren 6:10 504 km | carro 4:45 450 km), Nice (tren 3:40 255 km | carro 3:30 250 km), Venice (tren 2:20 256 km | carro 2:45 270 km)
+Montpellier -> Barcelona (tren 1:55 160 km | carro 3:48 344 km), Marseille (tren 1:18 150 km | carro 1:30 140 km)
+Munich -> Berlin (tren 5:17 585 km | carro 6:36 585 km), Frankfurt (tren 3:30 494 km | carro 4:20 426 km), Hamburg (tren 5:52 631 km | carro 6:03 786 km), Milan (tren 6:10 504 km | carro 4:45 450 km), Prague (tren 5:20 407 km | carro 4:40 400 km), Vienna (tren 4:15 485 km | carro 4:50 440 km)
+Napoles -> Catania (tren 6:20 310 km | carro 4:52 300 km), Rome (tren 1:10 218 km | carro 2:45 230 km)
+Nice -> Marseille (tren 2:53 180 km | carro 2:30 170 km), Milan (tren 3:40 255 km | carro 3:30 250 km)
+Oslo -> Bergen (tren 7:15 519 km | carro 6:45 500 km), Copenhagen (tren 7:45 570 km | carro 8:30 600 km), Stockholm (tren 5:30 520 km | carro 6:15 580 km)
+Östersund -> Stockholm (tren 5:50 422 km | carro 4:30 420 km), Trondheim (tren 4:45 370 km | carro 3:50 400 km)
+Pamplona -> Madrid (tren 5:20 325 km | carro 4:05 300 km)
+Paris -> Bordeaux (tren 2:04 516 km | carro 5:50 580 km), Brussels (tren 1:22 304 km | carro 3:25 310 km), Frankfurt (tren 3:07 580 km | carro 6:22 580 km), London (tren 2:15 346 km | carro 5:30 460 km), Lyon (tren 2:00 490 km | carro 2:44 480 km), Rennes (tren 2:05 350 km | carro 3:20 260 km)
+Patras -> Athens (tren 4:40 220 km | carro 2:27 211 km), Bari (tren 16:30 970 km | carro 13:35 651 km)
+Penzance -> London (tren 5:37 553 km | carro 6:21 462 km)
+Porto -> Lisboa (tren 2:50 310 km | carro 3:00 310 km)
+Poznan -> Berlin (tren 2:59 274 km | carro 3:00 273 km), Warsaw (tren 2:40 309 km | carro 3:30 290 km)
+Prague -> Berlin (tren 4:25 267 km | carro 3:58 350 km), Munich (tren 5:20 407 km | carro 4:40 400 km), Vienna (tren 4:50 357 km | carro 4:20 350 km), Wroclaw (tren 5:24 334 km | carro 4:10 330 km)
+Rennes -> Paris (tren 2:05 350 km | carro 3:20 260 km)
+Reykjavik -> Akureyri (tren - | carro 4:50 388 km), Höfn (tren - | carro 5:50 458 km)
+Riga -> Tallinn (tren 5:50 342 km | carro 4:30 330 km), Vilnius (tren 4:20 308 km | carro 3:20 300 km)
+Rome -> Bern (tren 7:20 580 km | carro 11:00 936 km), Florence (tren 1:25 276 km | carro 3:45 280 km), Napoles (tren 1:10 218 km | carro 2:45 230 km)
+Rovaniemi -> Helsinki (tren 9:58 610 km | carro 11:18 875 km)
+Santander -> Madrid (tren 3:50 400 km | carro 4:20 440 km)
+Santiago de Compostela -> Madrid (tren 7:45 610 km | carro 5:20 500 km)
+Sevilla -> Barcelona (tren 5:40 550 km | carro 10:16 993 km), Faro (tren 5:10 274 km | carro 3:50 300 km), Madrid (tren 2:35 474 km | carro 2:55 430 km)
+Skopje -> Belgrade (tren 4:15 250 km | carro 4:38 432 km), Sofia (tren 4:50 264 km | carro 3:25 250 km), Thessaloniki (tren 6:20 246 km | carro 2:30 220 km)
+Sofia -> Belgrade (tren 11:25 482 km | carro 4:32 393 km), Bucharest (tren 7:40 487 km | carro 5:40 410 km), Istanbul (tren 11:40 789 km | carro 6:30 530 km), Skopje (tren 4:50 264 km | carro 3:25 250 km), Thessaloniki (tren 5:50 365 km | carro 4:30 350 km)
+Split -> Dubrovnik (tren - | carro 3:05 229 km), Zagreb (tren 6:40 418 km | carro 4:20 380 km)
+Stockholm -> Copenhagen (tren 5:20 550 km | carro 6:30 650 km), Kiruna (tren 14:37 1300 km | carro 12:01 1402 km), Oslo (tren 5:30 520 km | carro 6:15 580 km), Östersund (tren 5:50 422 km | carro 4:30 420 km), Tallinn (tren 3:30 310 km | carro 5:50 390 km)
+Tallinn -> Helsinki (tren 3:50 328 km | carro 5:10 419 km), Riga (tren 5:50 342 km | carro 4:30 330 km), Stockholm (tren 3:30 310 km | carro 5:50 390 km)
+Thessaloniki -> Athens (tren 5:10 502 km | carro 5:52 501 km), Skopje (tren 6:20 246 km | carro 2:30 220 km), Sofia (tren 5:50 365 km | carro 4:30 350 km)
+Trondheim -> Östersund (tren 4:45 370 km | carro 3:50 400 km)
+Turku -> Helsinki (tren 3:20 187 km | carro 2:45 169 km)
+Valencia -> Barcelona (tren 3:15 310 km | carro 3:47 348 km), Madrid (tren 2:35 309 km | carro 3:30 350 km)
+Venice -> Florence (tren 2:30 285 km | carro 3:15 270 km), Ljubljana (tren 2:45 165 km | carro 2:15 150 km), Milan (tren 2:20 256 km | carro 2:45 270 km), Vienna (tren 5:50 452 km | carro 4:50 450 km)
+Vienna -> Budapest (tren 2:56 248 km | carro 2:35 240 km), Munich (tren 4:15 485 km | carro 4:50 440 km), Prague (tren 4:50 357 km | carro 4:20 350 km), Venice (tren 5:50 452 km | carro 4:50 450 km), Warsaw (tren 9:10 625 km | carro 6:40 600 km)
+Vilnius -> Bialystok (tren 4:24 322 km | carro 4:09 302 km), Klaipeda (tren 4:52 313 km | carro 3:25 312 km), Riga (tren 4:20 308 km | carro 3:20 300 km)
+Warsaw -> Bialystok (tren 3:20 214 km | carro 2:15 200 km), Gdansk (tren 4:50 321 km | carro 4:30 330 km), Krakow (tren 3:20 239 km | carro 2:30 230 km), Poznan (tren 2:40 309 km | carro 3:30 290 km), Vienna (tren 9:10 625 km | carro 6:40 600 km), Wroclaw (tren 4:40 383 km | carro 4:20 360 km)
+Westport -> Dublin (tren 3:30 234 km | carro 2:55 236 km)
+Wroclaw -> Prague (tren 5:24 334 km | carro 4:10 330 km), Warsaw (tren 4:40 383 km | carro 4:20 360 km)
+Zagreb -> Belgrade (tren 5:30 357 km | carro 4:11 396 km), Budapest (tren 5:36 360 km | carro 4:32 330 km), Ljubljana (tren 2:51 166 km | carro 2:20 160 km), Split (tren 6:40 418 km | carro 4:20 380 km)
+
+Tabla hash (polinomial base 31, encadenamiento)
+  m (casillas)          : 197
+  n (ciudades)          : 85
+  alfa = n/m            : 0.431
+  casillas vacias       : 127
+  lista mas larga       : 3
+  rehashes              : 4
+
+Archivo generado: out/output602-2.out
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+3. RECORRIDOS DEL GRAFO (BFS y DFS)
+==============================================================
+Ciudad de inicio:   -> Madrid (1 comparacion en la tabla hash)
+
+BFS desde Madrid (82 de 85 ciudades)
+    #  Ciudad                    Nivel
+    1  Madrid                    0
+    2  Barcelona                 1
+    3  Bordeaux                  1
+    4  Málaga                    1
+    5  Pamplona                  1
+    6  Santander                 1
+    7  Santiago de Compostela    1
+    8  Sevilla                   1
+    9  Valencia                  1
+   10  Montpellier               2
+   11  Lyon                      2
+   12  Paris                     2
+   13  Faro                      2
+   14  Marseille                 3
+   15  Bern                      3
+   16  Brussels                  3
+   17  Frankfurt                 3
+   18  London                    3
+   19  Rennes                    3
+   20  Lisboa                    3
+   21  Nice                      4
+   22  Milan                     4
+   23  Rome                      4
+   24  Amsterdam                 4
+   25  Cologne                   4
+   26  Hamburg                   4
+   27  Munich                    4
+   28  Birmingham                4
+   29  Bristol                   4
+   30  Penzance                  4
+   31  Porto                     4
+   32  Bologna                   5
+   33  Venice                    5
+   34  Florence                  5
+   35  Napoles                   5
+   36  Berlin                    5
+   37  Copenhagen                5
+   38  Prague                    5
+   39  Vienna                    5
+   40  Edinburgh                 5
+   41  Holyhead                  5
+   42  Ljubljana                 6
+   43  Catania                   6
+   44  Poznan                    6
+   45  Oslo                      6
+   46  Stockholm                 6
+   47  Wroclaw                   6
+   48  Budapest                  6
+   49  Warsaw                    6
+   50  Aberdeen                  6
+   51  Glasgow                   6
+   52  Dublin                    6
+   53  Zagreb                    7
+   54  Bergen                    7
+   55  Kiruna                    7
+   56  Östersund                 7
+   57  Tallinn                   7
+   58  Belgrade                  7
+   59  Bucharest                 7
+   60  Krakow                    7
+   61  Bialystok                 7
+   62  Gdansk                    7
+   63  Belfast                   7
+   64  Cork                      7
+   65  Westport                  7
+   66  Split                     8
+   67  Trondheim                 8
+   68  Helsinki                  8
+   69  Riga                      8
+   70  Skopje                    8
+   71  Sofia                     8
+   72  Vilnius                   8
+   73  Dubrovnik                 9
+   74  Rovaniemi                 9
+   75  Turku                     9
+   76  Thessaloniki              9
+   77  Istanbul                  9
+   78  Klaipeda                  9
+   79  Athens                    10
+   80  Ankara                    10
+   81  Patras                    11
+   82  Bari                      12
+No alcanzables: Akureyri, Höfn, Reykjavik
+Archivo generado: out/output602-3.out
+
+DFS (preorden) desde Madrid (82 de 85 ciudades)
+    #  Ciudad
+    1  Madrid
+    2  Barcelona
+    3  Montpellier
+    4  Marseille
+    5  Lyon
+    6  Bern
+    7  Frankfurt
+    8  Brussels
+    9  Amsterdam
+   10  Berlin
+   11  Cologne
+   12  Hamburg
+   13  Copenhagen
+   14  Oslo
+   15  Bergen
+   16  Stockholm
+   17  Kiruna
+   18  Östersund
+   19  Trondheim
+   20  Tallinn
+   21  Helsinki
+   22  Rovaniemi
+   23  Turku
+   24  Riga
+   25  Vilnius
+   26  Bialystok
+   27  Warsaw
+   28  Gdansk
+   29  Krakow
+   30  Budapest
+   31  Belgrade
+   32  Bucharest
+   33  Sofia
+   34  Istanbul
+   35  Ankara
+   36  Skopje
+   37  Thessaloniki
+   38  Athens
+   39  Patras
+   40  Bari
+   41  Zagreb
+   42  Ljubljana
+   43  Venice
+   44  Florence
+   45  Bologna
+   46  Milan
+   47  Munich
+   48  Prague
+   49  Vienna
+   50  Wroclaw
+   51  Nice
+   52  Rome
+   53  Napoles
+   54  Catania
+   55  Split
+   56  Dubrovnik
+   57  Poznan
+   58  Klaipeda
+   59  London
+   60  Birmingham
+   61  Edinburgh
+   62  Aberdeen
+   63  Glasgow
+   64  Holyhead
+   65  Dublin
+   66  Belfast
+   67  Cork
+   68  Westport
+   69  Bristol
+   70  Paris
+   71  Bordeaux
+   72  Rennes
+   73  Penzance
+   74  Sevilla
+   75  Faro
+   76  Lisboa
+   77  Porto
+   78  Valencia
+   79  Málaga
+   80  Pamplona
+   81  Santander
+   82  Santiago de Compostela
+No alcanzables: Akureyri, Höfn, Reykjavik
+Archivo generado: out/output602-4.out
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+4. RUTAS ENTRE DOS CIUDADES
+==============================================================
+Ciudad de origen :   -> Lisboa (1 comparacion en la tabla hash)
+Ciudad de destino:   -> Helsinki (1 comparacion en la tabla hash)
+
+Antes de calcular, tu prediccion:
+  La ruta mas corta y la mas rapida seran la misma?
+  >   Sera mas rapido el tren o el carro?
+  > 
+[Tren | mas corta (km)]
+  Ruta      : Lisboa -> Faro -> Sevilla -> Barcelona -> Montpellier -> Marseille -> Nice -> Milan -> Venice -> Vienna -> Warsaw -> Bialystok -> Vilnius -> Riga -> Tallinn -> Helsinki
+  Distancia : 4691 km
+  Tiempo    : 63:50 h
+  Tramos    : 15
+  Dijkstra  : push 83, pop 83, pop descartados 2, relajaciones 82
+
+[Tren | mas rapida (tiempo)]
+  Ruta      : Lisboa -> Faro -> Sevilla -> Madrid -> Barcelona -> Montpellier -> Marseille -> Lyon -> Paris -> Frankfurt -> Hamburg -> Copenhagen -> Stockholm -> Tallinn -> Helsinki
+  Distancia : 5642 km
+  Tiempo    : 46:51 h
+  Tramos    : 14
+  Dijkstra  : push 88, pop 88, pop descartados 7, relajaciones 87
+
+[Carro | mas corta (km)]
+  Ruta      : Lisboa -> Faro -> Sevilla -> Madrid -> Bordeaux -> Paris -> Frankfurt -> Hamburg -> Copenhagen -> Stockholm -> Tallinn -> Helsinki
+  Distancia : 5207 km
+  Tiempo    : 55:57 h
+  Tramos    : 11
+  Dijkstra  : push 85, pop 85, pop descartados 3, relajaciones 84
+
+[Carro | mas rapida (tiempo)]
+  Ruta      : Lisboa -> Faro -> Sevilla -> Madrid -> Bordeaux -> Paris -> Frankfurt -> Hamburg -> Copenhagen -> Stockholm -> Tallinn -> Helsinki
+  Distancia : 5207 km
+  Tiempo    : 55:57 h
+  Tramos    : 11
+  Dijkstra  : push 84, pop 84, pop descartados 2, relajaciones 83
+
+Resumen Lisboa -> Helsinki
+         | Mas corta (km)                | Mas rapida (tiempo)
+  -------+-------------------------------+-------------------------------
+  Tren   | 4691 km, 63:50 h, 15 tramos   | 5642 km, 46:51 h, 14 tramos
+  Carro  | 5207 km, 55:57 h, 11 tramos   | 5207 km, 55:57 h, 11 tramos
+
+Observaciones
+  - En tren la ruta mas corta y la mas rapida son DIFERENTES:
+      la mas rapida recorre 951 km mas y ahorra 16:59 h.
+  - En carro la ruta mas corta y la mas rapida son la MISMA.
+  - El tren es mas rapido: 46:51 h contra 55:57 h en carro.
+  Tu prediccion: misma ruta? (sin prediccion) | medio mas rapido: (sin prediccion)
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+4. RUTAS ENTRE DOS CIUDADES
+==============================================================
+Ciudad de origen :   -> Barcelona (1 comparacion en la tabla hash)
+Ciudad de destino:   -> Sevilla (1 comparacion en la tabla hash)
+
+Antes de calcular, tu prediccion:
+  La ruta mas corta y la mas rapida seran la misma?
+  >   Sera mas rapido el tren o el carro?
+  > 
+[Tren | mas corta (km)]
+  Ruta      : Barcelona -> Sevilla
+  Distancia : 550 km
+  Tiempo    : 5:40 h
+  Tramos    : 1
+  Dijkstra  : push 85, pop 85, pop descartados 4, relajaciones 84
+
+[Tren | mas rapida (tiempo)]
+  Ruta      : Barcelona -> Madrid -> Sevilla
+  Distancia : 1099 km
+  Tiempo    : 5:20 h
+  Tramos    : 2
+  Dijkstra  : push 89, pop 89, pop descartados 8, relajaciones 88
+
+[Carro | mas corta (km)]
+  Ruta      : Barcelona -> Sevilla
+  Distancia : 994 km
+  Tiempo    : 9:49 h
+  Tramos    : 1
+  Dijkstra  : push 87, pop 87, pop descartados 5, relajaciones 86
+
+[Carro | mas rapida (tiempo)]
+  Ruta      : Barcelona -> Sevilla
+  Distancia : 994 km
+  Tiempo    : 9:49 h
+  Tramos    : 1
+  Dijkstra  : push 86, pop 86, pop descartados 4, relajaciones 85
+
+Resumen Barcelona -> Sevilla
+         | Mas corta (km)                | Mas rapida (tiempo)
+  -------+-------------------------------+-------------------------------
+  Tren   | 550 km, 5:40 h, 1 tramo       | 1099 km, 5:20 h, 2 tramos
+  Carro  | 994 km, 9:49 h, 1 tramo       | 994 km, 9:49 h, 1 tramo
+
+Observaciones
+  - En tren la ruta mas corta y la mas rapida son DIFERENTES:
+      la mas rapida recorre 549 km mas y ahorra 0:20 h.
+  - En carro la ruta mas corta y la mas rapida son la MISMA.
+  - El tren es mas rapido: 5:20 h contra 9:49 h en carro.
+  Tu prediccion: misma ruta? (sin prediccion) | medio mas rapido: (sin prediccion)
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+4. RUTAS ENTRE DOS CIUDADES
+==============================================================
+Ciudad de origen :   -> Sevilla (1 comparacion en la tabla hash)
+Ciudad de destino:   -> Barcelona (1 comparacion en la tabla hash)
+
+Antes de calcular, tu prediccion:
+  La ruta mas corta y la mas rapida seran la misma?
+  >   Sera mas rapido el tren o el carro?
+  > 
+[Tren | mas corta (km)]
+  Ruta      : Sevilla -> Barcelona
+  Distancia : 550 km
+  Tiempo    : 5:40 h
+  Tramos    : 1
+  Dijkstra  : push 83, pop 83, pop descartados 2, relajaciones 82
+
+[Tren | mas rapida (tiempo)]
+  Ruta      : Sevilla -> Madrid -> Barcelona
+  Distancia : 1099 km
+  Tiempo    : 5:05 h
+  Tramos    : 2
+  Dijkstra  : push 88, pop 88, pop descartados 7, relajaciones 87
+
+[Carro | mas corta (km)]
+  Ruta      : Sevilla -> Barcelona
+  Distancia : 993 km
+  Tiempo    : 10:16 h
+  Tramos    : 1
+  Dijkstra  : push 85, pop 85, pop descartados 3, relajaciones 84
+
+[Carro | mas rapida (tiempo)]
+  Ruta      : Sevilla -> Madrid -> Barcelona
+  Distancia : 1056 km
+  Tiempo    : 9:20 h
+  Tramos    : 2
+  Dijkstra  : push 84, pop 84, pop descartados 2, relajaciones 83
+
+Resumen Sevilla -> Barcelona
+         | Mas corta (km)                | Mas rapida (tiempo)
+  -------+-------------------------------+-------------------------------
+  Tren   | 550 km, 5:40 h, 1 tramo       | 1099 km, 5:05 h, 2 tramos
+  Carro  | 993 km, 10:16 h, 1 tramo      | 1056 km, 9:20 h, 2 tramos
+
+Observaciones
+  - En tren la ruta mas corta y la mas rapida son DIFERENTES:
+      la mas rapida recorre 549 km mas y ahorra 0:35 h.
+  - En carro la ruta mas corta y la mas rapida son DIFERENTES:
+      la mas rapida recorre 63 km mas y ahorra 0:56 h.
+  - El tren es mas rapido: 5:05 h contra 9:20 h en carro.
+  Tu prediccion: misma ruta? (sin prediccion) | medio mas rapido: (sin prediccion)
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+4. RUTAS ENTRE DOS CIUDADES
+==============================================================
+Ciudad de origen :   -> Madrid (1 comparacion en la tabla hash)
+Ciudad de destino:   -> Dubrovnik (1 comparacion en la tabla hash)
+
+Antes de calcular, tu prediccion:
+  La ruta mas corta y la mas rapida seran la misma?
+  >   Sera mas rapido el tren o el carro?
+  > 
+[Tren | mas corta (km)]
+  No hay ruta en tren de Madrid a Dubrovnik
+  Dijkstra  : push 83, pop 83, pop descartados 2, relajaciones 82
+
+[Tren | mas rapida (tiempo)]
+  No hay ruta en tren de Madrid a Dubrovnik
+  Dijkstra  : push 87, pop 87, pop descartados 6, relajaciones 86
+
+[Carro | mas corta (km)]
+  Ruta      : Madrid -> Barcelona -> Montpellier -> Marseille -> Nice -> Milan -> Venice -> Ljubljana -> Zagreb -> Split -> Dubrovnik
+  Distancia : 2719 km
+  Tiempo    : 32:22 h
+  Tramos    : 10
+  Dijkstra  : push 85, pop 85, pop descartados 3, relajaciones 84
+
+[Carro | mas rapida (tiempo)]
+  Ruta      : Madrid -> Barcelona -> Montpellier -> Marseille -> Nice -> Milan -> Venice -> Ljubljana -> Zagreb -> Split -> Dubrovnik
+  Distancia : 2719 km
+  Tiempo    : 32:22 h
+  Tramos    : 10
+  Dijkstra  : push 83, pop 83, pop descartados 1, relajaciones 82
+
+Resumen Madrid -> Dubrovnik
+         | Mas corta (km)                | Mas rapida (tiempo)
+  -------+-------------------------------+-------------------------------
+  Tren   | sin ruta                      | sin ruta
+  Carro  | 2719 km, 32:22 h, 10 tramos   | 2719 km, 32:22 h, 10 tramos
+
+Observaciones
+  - No hay ruta en tren de Madrid a Dubrovnik.
+  - En carro la ruta mas corta y la mas rapida son la MISMA.
+  - Solo se puede ir en carro.
+  Tu prediccion: misma ruta? (sin prediccion) | medio mas rapido: (sin prediccion)
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+4. RUTAS ENTRE DOS CIUDADES
+==============================================================
+Ciudad de origen :   -> Madrid (1 comparacion en la tabla hash)
+Ciudad de destino:   -> Reykjavik (1 comparacion en la tabla hash)
+
+Antes de calcular, tu prediccion:
+  La ruta mas corta y la mas rapida seran la misma?
+  >   Sera mas rapido el tren o el carro?
+  > 
+[Tren | mas corta (km)]
+  No hay ruta en tren de Madrid a Reykjavik
+  Dijkstra  : push 83, pop 83, pop descartados 2, relajaciones 82
+
+[Tren | mas rapida (tiempo)]
+  No hay ruta en tren de Madrid a Reykjavik
+  Dijkstra  : push 87, pop 87, pop descartados 6, relajaciones 86
+
+[Carro | mas corta (km)]
+  No hay ruta en carro de Madrid a Reykjavik
+  Dijkstra  : push 85, pop 85, pop descartados 3, relajaciones 84
+
+[Carro | mas rapida (tiempo)]
+  No hay ruta en carro de Madrid a Reykjavik
+  Dijkstra  : push 83, pop 83, pop descartados 1, relajaciones 82
+
+Resumen Madrid -> Reykjavik
+         | Mas corta (km)                | Mas rapida (tiempo)
+  -------+-------------------------------+-------------------------------
+  Tren   | sin ruta                      | sin ruta
+  Carro  | sin ruta                      | sin ruta
+
+Observaciones
+  - No hay ruta en tren de Madrid a Reykjavik.
+  - No hay ruta en carro de Madrid a Reykjavik.
+  - No existe ninguna ruta (ni en tren ni en carro) de Madrid a Reykjavik.
+  Tu prediccion: misma ruta? (sin prediccion) | medio mas rapido: (sin prediccion)
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+==============================================================
+4. RUTAS ENTRE DOS CIUDADES
+==============================================================
+Ciudad de origen :   La ciudad "Vigo" no existe en el grafo (clave buscada: "vigo", 1 comparacion en la tabla hash). Intenta de nuevo.
+Ciudad de origen :   -> Madrid (1 comparacion en la tabla hash)
+Ciudad de destino:   -> Paris (2 comparaciones en la tabla hash)
+
+Antes de calcular, tu prediccion:
+  La ruta mas corta y la mas rapida seran la misma?
+  >   Sera mas rapido el tren o el carro?
+  > 
+[Tren | mas corta (km)]
+  Ruta      : Madrid -> Bordeaux -> Paris
+  Distancia : 1189 km
+  Tiempo    : 9:49 h
+  Tramos    : 2
+  Dijkstra  : push 83, pop 83, pop descartados 2, relajaciones 82
+
+[Tren | mas rapida (tiempo)]
+  Ruta      : Madrid -> Barcelona -> Montpellier -> Marseille -> Lyon -> Paris
+  Distancia : 1739 km
+  Tiempo    : 9:23 h
+  Tramos    : 5
+  Dijkstra  : push 87, pop 87, pop descartados 6, relajaciones 86
+
+[Carro | mas corta (km)]
+  Ruta      : Madrid -> Bordeaux -> Paris
+  Distancia : 1250 km
+  Tiempo    : 13:00 h
+  Tramos    : 2
+  Dijkstra  : push 85, pop 85, pop descartados 3, relajaciones 84
+
+[Carro | mas rapida (tiempo)]
+  Ruta      : Madrid -> Bordeaux -> Paris
+  Distancia : 1250 km
+  Tiempo    : 13:00 h
+  Tramos    : 2
+  Dijkstra  : push 83, pop 83, pop descartados 1, relajaciones 82
+
+Resumen Madrid -> Paris
+         | Mas corta (km)                | Mas rapida (tiempo)
+  -------+-------------------------------+-------------------------------
+  Tren   | 1189 km, 9:49 h, 2 tramos     | 1739 km, 9:23 h, 5 tramos
+  Carro  | 1250 km, 13:00 h, 2 tramos    | 1250 km, 13:00 h, 2 tramos
+
+Observaciones
+  - En tren la ruta mas corta y la mas rapida son DIFERENTES:
+      la mas rapida recorre 550 km mas y ahorra 0:26 h.
+  - En carro la ruta mas corta y la mas rapida son la MISMA.
+  - El tren es mas rapido: 9:23 h contra 13:00 h en carro.
+  Tu prediccion: misma ruta? (sin prediccion) | medio mas rapido: (sin prediccion)
+
+==============================================================
+MENU
+==============================================================
+  1. Ciudades en orden alfabetico
+  2. Lista de adyacencias
+  3. Recorridos del grafo (BFS y DFS)
+  4. Rutas entre dos ciudades (Dijkstra)
+  5. Salir
+Opcion: 
+Hasta luego.

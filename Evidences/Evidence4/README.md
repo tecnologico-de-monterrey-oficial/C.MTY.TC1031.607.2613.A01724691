@@ -5,6 +5,10 @@ ciudades en una **tabla hash con encadenamiento** y las conexiones en un **grafo
 dirigido con lista de adyacencias**, y encuentra la ruta más corta (km) y la más
 rápida (tiempo) en tren y en carro con **Dijkstra** y un **min-heap propio**.
 
+## Video y documento
+
+[Carpeta de Google Drive](https://drive.google.com/drive/u/1/folders/1VhtPHCA2KJydhp0PpWLPZk0TaN9v8WG_)
+
 ## Carpetas
 
 - `data/` → `EuropeCities2026.csv`
@@ -12,7 +16,7 @@ rápida (tiempo) en tren y en carro con **Dijkstra** y un **min-heap propio**.
 - `src/` → `main.cpp` (aplicación) y `tests.cpp` (pruebas + experimento B.3)
 - `out/` → `output602-1.out` … `output602-4.out`, `tests.txt` (salida de las pruebas)
   y `corrida_completa.txt` (salida de los casos obligatorios)
-- `docs/` → documento de la evidencia
+- `docs/` → documento de la evidencia (también en la carpeta de Drive)
 
 ## Parte A — Estructuras
 
@@ -128,82 +132,6 @@ Las ciudades se leen con `getline` y se aceptan en mayúsculas, minúsculas y si
 acentos (`malaga`, `MALAGA`, `Málaga`, `Reykjavík`). Una opción inválida, un
 renglón vacío o una ciudad inexistente solo muestran un aviso y se vuelve a preguntar.
 
-## Pruebas obligatorias (opción 4)
-
-La salida completa está en `out/corrida_completa.txt`.
-
-### Lisboa → Helsinki
-
-```
-         | Mas corta (km)                | Mas rapida (tiempo)
-  -------+-------------------------------+-------------------------------
-  Tren   | 4691 km, 63:50 h, 15 tramos   | 5642 km, 46:51 h, 14 tramos
-  Carro  | 5207 km, 55:57 h, 11 tramos   | 5207 km, 55:57 h, 11 tramos
-```
-
-- Tren, más corta: Lisboa → Faro → Sevilla → Barcelona → Montpellier → Marseille → Nice → Milan → Venice → Vienna → Warsaw → Bialystok → Vilnius → Riga → Tallinn → Helsinki
-- Tren, más rápida: Lisboa → Faro → Sevilla → Madrid → Barcelona → Montpellier → Marseille → Lyon → Paris → Frankfurt → Hamburg → Copenhagen → Stockholm → Tallinn → Helsinki
-- Carro (ambas): Lisboa → Faro → Sevilla → Madrid → Bordeaux → Paris → Frankfurt → Hamburg → Copenhagen → Stockholm → Tallinn → Helsinki
-
-En tren la más rápida recorre 951 km más y ahorra 16:59 h. El tren es más rápido
-que el carro (46:51 h contra 55:57 h).
-
-### Barcelona → Sevilla y Sevilla → Barcelona
-
-```
-Barcelona -> Sevilla
-  Tren   | 550 km, 5:40 h, 1 tramo       | 1099 km, 5:20 h, 2 tramos   (via Madrid)
-  Carro  | 994 km, 9:49 h, 1 tramo       | 994 km, 9:49 h, 1 tramo
-
-Sevilla -> Barcelona
-  Tren   | 550 km, 5:40 h, 1 tramo       | 1099 km, 5:05 h, 2 tramos   (via Madrid)
-  Carro  | 993 km, 10:16 h, 1 tramo      | 1056 km, 9:20 h, 2 tramos   (via Madrid)
-```
-
-El grafo es dirigido: Madrid → Barcelona en tren tarda 2:30 y Barcelona → Madrid
-2:45, y en carro Sevilla → Barcelona directo tarda 10:16 contra 9:49 en el otro
-sentido. Por eso en carro la ruta más rápida cambia según el sentido.
-
-### Madrid → Dubrovnik
-
-```
-  No hay ruta en tren de Madrid a Dubrovnik
-  Carro: Madrid -> Barcelona -> Montpellier -> Marseille -> Nice -> Milan -> Venice
-         -> Ljubljana -> Zagreb -> Split -> Dubrovnik   2719 km, 32:22 h, 10 tramos
-```
-
-Split ↔ Dubrovnik solo existe en carro.
-
-### Madrid → Reykjavik
-
-```
-  No hay ruta en tren de Madrid a Reykjavik
-  No hay ruta en carro de Madrid a Reykjavik
-  - No existe ninguna ruta (ni en tren ni en carro) de Madrid a Reykjavik.
-```
-
-### Ciudad que solo aparece en un renglón inválido (Vigo, línea 118)
-
-```
-Ciudad de origen :   La ciudad "Vigo" no existe en el grafo (clave buscada: "vigo", 1 comparacion en la tabla hash). Intenta de nuevo.
-```
-
-### Pareja elegida: Madrid → Paris
-
-```
-  Tren   | 1189 km, 9:49 h, 2 tramos     | 1739 km, 9:23 h, 5 tramos
-  Carro  | 1250 km, 13:00 h, 2 tramos    | 1250 km, 13:00 h, 2 tramos
-```
-
-En tren la más corta es Madrid → Bordeaux → Paris, pero la más rápida da la vuelta
-por Barcelona → Montpellier → Marseille → Lyon → Paris: 550 km más y 26 min menos.
-
-**¿Por qué no siempre coinciden?** Dijkstra minimiza la suma de los pesos que le
-das. Los km y los minutos de un tramo no son proporcionales: una línea de alta
-velocidad (Madrid–Barcelona, Paris–Lyon) recorre muchos km en poco tiempo, mientras
-que un tramo corto puede ser lento (Madrid–Bordeaux en tren: 7:45 para 673 km).
-Por eso el camino con menos km puede no ser el de menos minutos.
-
 ## B.3 Experimento: función hash
 
 Misma tabla y mismo rehash, dos funciones (salida de `tests.exe`):
@@ -224,5 +152,42 @@ empiezan con “b”.
 
 ## Predicciones y reflexión
 
-> Pendiente: escribir mis predicciones (posición de Málaga y Östersund, ruta más
-> corta vs. más rápida, tren vs. carro, lista más larga en B.3) y la reflexión.
+### Predicciones contra resultados
+
+| Predicción (antes de correr) | Resultado | ¿Acerté? |
+|---|---|---|
+| Si comparo los `string` tal cual, Málaga y Östersund quedan mal ordenadas; normalizando, Málaga va entre Madrid y Marseille y Östersund entre Oslo y Pamplona | Normalizado: Málaga en la 46 y Östersund en la 54. Sin normalizar: 50 y 85 (al final, por el byte `0xC3`) | Sí. No esperaba que Málaga quedara *después* de Munich; pensé que solo Östersund se iría al final |
+| La ruta más corta en km y la más rápida no siempre coinciden, sobre todo en tren | Lisboa → Helsinki en tren: 4691 km vs. 5642 km, y la más rápida ahorra casi 17 h. Madrid → Paris en tren también cambia | Sí |
+| En carro coincidirán más seguido que en tren | En carro coinciden en Lisboa → Helsinki, Barcelona → Sevilla y Madrid → Paris; solo cambia en Sevilla → Barcelona | Sí |
+| En distancias largas el carro será más rápido que el tren | Lisboa → Helsinki: tren 46:51 h contra carro 55:57 h | No: la alta velocidad (España, Francia) compensa las vueltas del tren |
+| Barcelona → Sevilla y Sevilla → Barcelona darán lo mismo | En carro la más rápida cambia (directo vs. vía Madrid) | No: olvidé que el grafo es dirigido y los tiempos de ida y vuelta son distintos |
+| Con *primer carácter* la lista más larga tendría unas 8–10 ciudades | 15 (las que empiezan con “b”) y 176 casillas vacías de 197 | Parcialmente: sabía que sería mucho peor, pero me quedé corto |
+
+### Reflexión
+
+La tabla hash resolvió bien el problema de traducir un nombre de ciudad a su
+vértice: con la función polinomial, α = 0.431 y en promedio 1.2 comparaciones por
+búsqueda exitosa, prácticamente O(1). El experimento B.3 mostró que el factor de
+carga no basta para que la tabla sea buena: con *primer carácter* α es el mismo,
+pero solo se usan 21 casillas y una búsqueda cuesta en promedio 3.6 comparaciones.
+La calidad de la función hash importa tanto como el tamaño de la tabla.
+
+La lista de adyacencias fue la representación correcta porque el grafo es disperso
+(85 vértices y 230 aristas; una matriz tendría 7225 celdas casi todas vacías) y
+porque cada arista necesita guardar dos medios con dos pesos cada uno. Guardar tren
+y carro en la misma arista con la marca `existe` permitió correr Dijkstra con el
+medio y la métrica como parámetros, sin construir cuatro grafos.
+
+Dijkstra con min-heap y eliminación perezosa cuesta O((V + E) log E). Sin
+*decrease-key* el heap puede tener estados repetidos, pero los contadores muestran
+que los descartados son pocos, así que la implementación es más simple sin perder
+eficiencia. BFS y DFS sirvieron para algo práctico: detectar que Islandia
+(Akureyri, Höfn, Reykjavik) está desconectada antes de buscar rutas.
+
+Lo que más aprendí es que el modelo cambia las respuestas: el grafo dirigido hace
+que ida y vuelta no sean iguales, y como km y minutos no son proporcionales, “la
+mejor ruta” depende de qué se minimice. También que la validación de la entrada es
+parte del algoritmo: un renglón con `1:75` o una distancia negativa, si no se
+descartan, hacen que Dijkstra dé respuestas incorrectas sin ningún error visible.
+Como mejora, usaría A* con la distancia geográfica como heurística para explorar
+menos vértices en rutas largas.

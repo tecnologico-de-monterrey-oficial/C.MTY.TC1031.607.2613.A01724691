@@ -64,6 +64,11 @@ struct Mapa {
         comparaciones = mergeSort(orden, comp);
         return orden;
     }
+
+    vector<int> ordenAlfabetico() const {
+        long long c;
+        return ordenAlfabetico(c);
+    }
 };
 
 // Lee el archivo, valida cada renglon y construye el grafo.
@@ -116,8 +121,7 @@ bool cargaMapa(const string &archivo, Mapa &mapa, ostream &reporte) {
     }
 
     // rango[v] = posicion alfabetica de v
-    long long comparaciones;
-    vector<int> orden = mapa.ordenAlfabetico(comparaciones);
+    vector<int> orden = mapa.ordenAlfabetico();
     vector<int> rango(orden.size());
     for (int i = 0; i < (int)orden.size(); i++) {
         rango[orden[i]] = i;

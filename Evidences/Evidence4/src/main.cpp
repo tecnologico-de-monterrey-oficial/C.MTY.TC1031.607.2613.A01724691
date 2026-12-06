@@ -64,6 +64,11 @@ int leeOpcion(const string &mensaje, int min, int max) {
     }
 }
 
+// "1 comparacion" / "3 comparaciones"
+string textoComparaciones(int c) {
+    return to_string(c) + (c == 1 ? " comparacion" : " comparaciones");
+}
+
 // Pide una ciudad hasta que exista. Acepta mayusculas, minusculas y sin acentos.
 // -1 si se acabo la entrada.
 int pideCiudad(const string &mensaje) {
@@ -81,12 +86,11 @@ int pideCiudad(const string &mensaje) {
         if (v == -1) {
             cout << "  La ciudad \"" << recorta(texto) << "\" no existe en el grafo"
                  << " (clave buscada: \"" << normaliza(texto) << "\", "
-                 << comparaciones << " comparacion" << (comparaciones == 1 ? "" : "es")
-                 << " en la tabla hash). Intenta de nuevo." << endl;
+                 << textoComparaciones(comparaciones) << " en la tabla hash). Intenta de nuevo." << endl;
             continue;
         }
-        cout << "  -> " << mapa.grafo.nombre(v) << " (" << comparaciones
-             << " comparacion" << (comparaciones == 1 ? "" : "es") << " en la tabla hash)" << endl;
+        cout << "  -> " << mapa.grafo.nombre(v) << " (" << textoComparaciones(comparaciones)
+             << " en la tabla hash)" << endl;
         return v;
     }
 }
@@ -111,17 +115,14 @@ void titulo(const string &texto) {
     cout << "==============================================================" << endl;
 }
 
-// Abre out/<nombre>; si no existe la carpeta out/ lo crea en la carpeta actual
+// Abre out/<nombre> para escribir
 bool abreSalida(const string &nombre, ofstream &salida, string &ruta) {
     ruta = "out/" + nombre;
     salida.open(ruta.c_str(), ios::binary);
-    if (salida) return true;
-    salida.clear();
-    ruta = nombre;
-    salida.open(ruta.c_str(), ios::binary);
-    if (salida) return true;
-    cout << "  ERROR: no se pudo crear " << nombre << endl;
-    return false;
+    if (!salida) {
+        cout << "  ERROR: no se pudo crear " << ruta << endl;
+    }
+    return (bool)salida;
 }
 
 string textoMedio(const string &nombre, const Medio &m) {
@@ -231,15 +232,14 @@ bool opcionAlfabetico() {
     cout << endl << "Resultado vs. prediccion" << endl;
     cout << "  " << izquierda("Ciudad", 12) << izquierda("Normalizado", 14)
          << izquierda("String original", 18) << "Tu prediccion" << endl;
-    if (malaga != -1) {
-        cout << "  " << izquierda(mapa.grafo.nombre(malaga), 12)
-             << izquierda(to_string(posicionDe(orden, malaga)), 14)
-             << izquierda(to_string(posicionDe(crudo, malaga)), 18) << pMalaga << endl;
-    }
-    if (ostersund != -1) {
-        cout << "  " << izquierda(mapa.grafo.nombre(ostersund), 12)
-             << izquierda(to_string(posicionDe(orden, ostersund)), 14)
-             << izquierda(to_string(posicionDe(crudo, ostersund)), 18) << pOstersund << endl;
+    int ciudades[2] = {malaga, ostersund};
+    string predicciones[2] = {pMalaga, pOstersund};
+    for (int i = 0; i < 2; i++) {
+        int v = ciudades[i];
+        if (v == -1) continue;
+        cout << "  " << izquierda(mapa.grafo.nombre(v), 12)
+             << izquierda(to_string(posicionDe(orden, v)), 14)
+             << izquierda(to_string(posicionDe(crudo, v)), 18) << predicciones[i] << endl;
     }
     cout << "  (ordenar los string originales tomo " << compCrudo << " comparaciones)" << endl;
     cout << "  Tu prediccion sobre los string originales: " << pString << endl;
@@ -258,8 +258,7 @@ bool opcionAlfabetico() {
 
 void opcionAdyacencias() {
     titulo("2. LISTA DE ADYACENCIAS");
-    long long comparaciones;
-    vector<int> orden = mapa.ordenAlfabetico(comparaciones);
+    vector<int> orden = mapa.ordenAlfabetico();
 
     ofstream salida;
     string ruta;
@@ -288,60 +287,51 @@ void opcionAdyacencias() {
 // 3. Recorridos
 // ----------------------------------------------------------------------
 
+// Escribe un recorrido en out/<archivo>: una ciudad por linea y al final
+// "No alcanzables: ..." con las ciudades no visitadas en orden alfabetico
+void guardaRecorrido(const string &archivo, const vector<int> &orden, const vector<int> &alfabetico) {
+    vector<bool> visitado(mapa.grafo.numVertices(), false);
+    for (int i = 0; i < (int)orden.size(); i++) visitado[orden[i]] = true;
+    string faltan = noAlcanzables(alfabetico, visitado);
+    cout << "No alcanzables: " << faltan << endl;
+
+    ofstream salida;
+    string ruta;
+    if (!abreSalida(archivo, salida, ruta)) return;
+    for (int i = 0; i < (int)orden.size(); i++) {
+        salida << mapa.grafo.nombre(orden[i]) << "\n";
+    }
+    salida << "No alcanzables: " << faltan << "\n";
+    cout << "Archivo generado: " << ruta << endl;
+}
+
 bool opcionRecorridos() {
     titulo("3. RECORRIDOS DEL GRAFO (BFS y DFS)");
     int inicio = pideCiudad("Ciudad de inicio: ");
     if (inicio == -1) return false;
 
-    long long comparaciones;
-    vector<int> alfabetico = mapa.ordenAlfabetico(comparaciones);
+    vector<int> alfabetico = mapa.ordenAlfabetico();
     int n = mapa.grafo.numVertices();
 
-    // BFS
     vector<int> nivel;
     vector<int> bfs = mapa.grafo.bfs(inicio, nivel);
-    vector<bool> visitado(n, false);
-    for (int i = 0; i < (int)bfs.size(); i++) visitado[bfs[i]] = true;
-    string faltan = noAlcanzables(alfabetico, visitado);
-
     cout << endl << "BFS desde " << mapa.grafo.nombre(inicio) << " (" << bfs.size()
          << " de " << n << " ciudades)" << endl;
     cout << "    #  " << izquierda("Ciudad", 26) << "Nivel" << endl;
-    ofstream salida;
-    string ruta;
-    bool archivo = abreSalida("output602-3.out", salida, ruta);
     for (int i = 0; i < (int)bfs.size(); i++) {
         cout << "  " << setw(3) << i + 1 << "  " << izquierda(mapa.grafo.nombre(bfs[i]), 26)
              << nivel[bfs[i]] << endl;
-        if (archivo) salida << mapa.grafo.nombre(bfs[i]) << "\n";
     }
-    cout << "No alcanzables: " << faltan << endl;
-    if (archivo) {
-        salida << "No alcanzables: " << faltan << "\n";
-        salida.close();
-        cout << "Archivo generado: " << ruta << endl;
-    }
+    guardaRecorrido("output602-3.out", bfs, alfabetico);
 
-    // DFS
     vector<int> dfs = mapa.grafo.dfs(inicio);
-    visitado.assign(n, false);
-    for (int i = 0; i < (int)dfs.size(); i++) visitado[dfs[i]] = true;
-    faltan = noAlcanzables(alfabetico, visitado);
-
     cout << endl << "DFS (preorden) desde " << mapa.grafo.nombre(inicio) << " ("
          << dfs.size() << " de " << n << " ciudades)" << endl;
     cout << "    #  Ciudad" << endl;
-    ofstream salida2;
-    archivo = abreSalida("output602-4.out", salida2, ruta);
     for (int i = 0; i < (int)dfs.size(); i++) {
         cout << "  " << setw(3) << i + 1 << "  " << mapa.grafo.nombre(dfs[i]) << endl;
-        if (archivo) salida2 << mapa.grafo.nombre(dfs[i]) << "\n";
     }
-    cout << "No alcanzables: " << faltan << endl;
-    if (archivo) {
-        salida2 << "No alcanzables: " << faltan << "\n";
-        cout << "Archivo generado: " << ruta << endl;
-    }
+    guardaRecorrido("output602-4.out", dfs, alfabetico);
     return true;
 }
 
@@ -436,14 +426,15 @@ bool opcionRutas() {
     const ResultadoDijkstra &tren = r[TREN][POR_MINUTOS];
     const ResultadoDijkstra &carro = r[CARRO][POR_MINUTOS];
     if (tren.hayRuta && carro.hayRuta) {
-        if (tren.minutos < carro.minutos) {
-            cout << "  - El tren es mas rapido: " << formatoTiempo(tren.minutos) << " h contra "
-                 << formatoTiempo(carro.minutos) << " h en carro." << endl;
-        } else if (carro.minutos < tren.minutos) {
-            cout << "  - El carro es mas rapido: " << formatoTiempo(carro.minutos) << " h contra "
-                 << formatoTiempo(tren.minutos) << " h en tren." << endl;
-        } else {
+        if (tren.minutos == carro.minutos) {
             cout << "  - Tren y carro tardan lo mismo: " << formatoTiempo(tren.minutos) << " h." << endl;
+        } else {
+            bool ganaTren = tren.minutos < carro.minutos;
+            const ResultadoDijkstra &gana = ganaTren ? tren : carro;
+            const ResultadoDijkstra &pierde = ganaTren ? carro : tren;
+            cout << "  - El " << (ganaTren ? "tren" : "carro") << " es mas rapido: "
+                 << formatoTiempo(gana.minutos) << " h contra " << formatoTiempo(pierde.minutos)
+                 << " h en " << (ganaTren ? "carro" : "tren") << "." << endl;
         }
     } else if (tren.hayRuta || carro.hayRuta) {
         cout << "  - Solo se puede ir en " << (tren.hayRuta ? "tren" : "carro") << "." << endl;
@@ -467,15 +458,9 @@ int main(int argc, char *argv[]) {
     SetConsoleCP(CP_UTF8);
 #endif
 
-    // Archivo: el que se pase como argumento o el de data/
-    vector<string> candidatos;
-    if (argc > 1) candidatos.push_back(argv[1]);
-    candidatos.push_back("data/EuropeCities2026.csv");
-    candidatos.push_back("EuropeCities2026.csv");
-    candidatos.push_back("../data/EuropeCities2026.csv");
-    for (int i = 0; i < (int)candidatos.size() && archivoDatos == ""; i++) {
-        if (existeArchivo(candidatos[i])) archivoDatos = candidatos[i];
-    }
+    // Archivo: el que se pase como argumento o el de data/; si no existe se pide
+    archivoDatos = argc > 1 ? argv[1] : "data/EuropeCities2026.csv";
+    if (!existeArchivo(archivoDatos)) archivoDatos = "";
     while (archivoDatos == "") {
         string ruta;
         if (!leeLinea("No encontre EuropeCities2026.csv. Escribe la ruta del archivo: ", ruta)) {

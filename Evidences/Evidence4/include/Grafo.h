@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <queue>
+#include <algorithm>
 #include "Heap.h"
 #include "MergeSort.h"
 using namespace std;
@@ -49,6 +50,8 @@ struct Arista {
 struct Estado {
     long long costo;
     int vertice;
+
+    Estado(long long costo = 0, int vertice = 0) : costo(costo), vertice(vertice) {}
 };
 
 bool operator<(const Estado &a, const Estado &b) {
@@ -190,16 +193,15 @@ ResultadoDijkstra Grafo::dijkstra(int origen, int destino, int medio, int metric
     int n = numVertices();
     vector<long long> dist(n, INFINITO);
     vector<int> previo(n, -1);
+    // km, minutos y tramos del mejor camino conocido hasta cada vertice
+    vector<int> km(n, 0), minutos(n, 0), tramos(n, 0);
     Heap<Estado, Menor<Estado> > heap;
 
     ResultadoDijkstra r;
     r.push = r.pop = r.descartados = r.relajaciones = 0;
 
     dist[origen] = 0;
-    Estado inicial;
-    inicial.costo = 0;
-    inicial.vertice = origen;
-    heap.push(inicial);
+    heap.push(Estado(0, origen));
     r.push++;
 
     while (!heap.empty()) {
@@ -219,11 +221,11 @@ ResultadoDijkstra Grafo::dijkstra(int origen, int destino, int medio, int metric
             if (nuevo < dist[w]) {
                 dist[w] = nuevo;
                 previo[w] = v;
+                km[w] = km[v] + m.km;
+                minutos[w] = minutos[v] + m.minutos;
+                tramos[w] = tramos[v] + 1;
                 r.relajaciones++;
-                Estado e;
-                e.costo = nuevo;
-                e.vertice = w;
-                heap.push(e);
+                heap.push(Estado(nuevo, w));
                 r.push++;
             }
         }
@@ -231,32 +233,15 @@ ResultadoDijkstra Grafo::dijkstra(int origen, int destino, int medio, int metric
 
     r.hayRuta = dist[destino] < INFINITO;
     r.costo = r.hayRuta ? dist[destino] : -1;
-    r.km = r.minutos = r.tramos = 0;
-    if (!r.hayRuta) {
-        return r;
-    }
-
-    // reconstruir el camino al reves con previo[] y voltearlo
-    vector<int> alReves;
-    for (int v = destino; v != -1; v = previo[v]) {
-        alReves.push_back(v);
-    }
-    for (int i = (int)alReves.size() - 1; i >= 0; i--) {
-        r.camino.push_back(alReves[i]);
-    }
-
-    // sumar km y minutos de cada tramo
-    for (int i = 0; i + 1 < (int)r.camino.size(); i++) {
-        int a = r.camino[i];
-        int b = r.camino[i + 1];
-        for (int k = 0; k < (int)adj[a].size(); k++) {
-            if (adj[a][k].destino == b) {
-                r.km += adj[a][k].medio(medio).km;
-                r.minutos += adj[a][k].medio(medio).minutos;
-                break;
-            }
+    r.km = r.hayRuta ? km[destino] : 0;
+    r.minutos = r.hayRuta ? minutos[destino] : 0;
+    r.tramos = r.hayRuta ? tramos[destino] : 0;
+    if (r.hayRuta) {
+        // reconstruir el camino al reves con previo[] y voltearlo
+        for (int v = destino; v != -1; v = previo[v]) {
+            r.camino.push_back(v);
         }
-        r.tramos++;
+        reverse(r.camino.begin(), r.camino.end());
     }
     return r;
 }

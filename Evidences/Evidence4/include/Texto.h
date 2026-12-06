@@ -133,13 +133,6 @@ string izquierda(const string &texto, int ancho) {
     return r;
 }
 
-// Rellena con espacios a la izquierda (para numeros)
-string derecha(const string &texto, int ancho) {
-    string r = "";
-    for (int i = anchoVisible(texto); i < ancho; i++) r += ' ';
-    return r + texto;
-}
-
 // 125 minutos -> "2:05"
 string formatoTiempo(long long minutos) {
     long long h = minutos / 60;

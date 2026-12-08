@@ -3,11 +3,12 @@
     {
       "name": "windows-gcc-x64",
       "includePath": [
-        "${workspaceFolder}/**"
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/Evidences/Evidence3/include"
       ],
-      "compilerPath": "gcc",
+      "compilerPath": "g++",
       "cStandard": "${default}",
-      "cppStandard": "${default}",
+      "cppStandard": "c++11",
       "intelliSenseMode": "windows-gcc-x64",
       "compilerArgs": [
         ""
